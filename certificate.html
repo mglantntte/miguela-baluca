@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certifications</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--ink:#000;--ink-80:rgba(0,0,0,.8);--ink-37:rgba(0,0,0,.37);--card:#FFFDFA;--dot:#e9ddd2;--accent:#3b4fd8}
+body.dark{--bg:#151515;--ink:#fff8f1;--ink-80:rgba(255,248,241,.8);--ink-37:rgba(255,248,241,.5);--card:#2b2622;--dot:#2a2521;--accent:#8c9bff}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px Inter,system-ui,sans-serif;min-height:100vh;display:grid;align-content:center;transition:background .3s,color .3s;
+background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:22px 22px}
+.tog{position:fixed;top:16px;right:16px;z-index:30;height:40px;padding:0 14px;border:1px solid var(--ink-37);border-radius:7px;background:var(--bg);color:var(--ink);font:300 14px Inter;cursor:pointer}
+
+/* ---- CERTIFICATIONS (copy from here) ---- */
+.certs{max-width:955px;width:100%;margin:0 auto;padding:32px 22px}
+.certs__head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:6px}
+.certs__head h2{margin:0;font-size:18px;font-weight:500}
+.hint{font:500 20px Caveat,cursive;color:var(--accent);transform:rotate(-2deg)}
+
+/* the fan: fixed height, no scrolling */
+.fan{display:flex;justify-content:center;padding:34px 0 26px;min-height:270px}
+.cardx{
+  --r:0deg;--y:0px;--pc:var(--accent);
+  position:relative;flex:none;width:min(260px,26vw);margin-left:-60px;padding:0;border:1px solid var(--ink);border-radius:12px;background:var(--card);cursor:pointer;font:inherit;color:inherit;
+  transform:translateY(var(--y)) rotate(var(--r));transition:transform .4s cubic-bezier(.3,1.4,.5,1),translate .4s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;
+  box-shadow:0 14px 26px -16px rgba(40,30,20,.5);animation:deal .7s cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:calc(var(--n)*.1s)
+}
+.cardx:first-child{margin-left:0}
+.cardx:nth-child(1){--r:-6deg;--y:10px}.cardx:nth-child(2){--r:3deg;--y:-6px}.cardx:nth-child(3){--r:-3deg;--y:6px}.cardx:nth-child(4){--r:5deg;--y:-8px}.cardx:nth-child(5){--r:-4deg;--y:8px}
+@keyframes deal{from{opacity:0;translate:0 50px;rotate:-10deg}}
+/* hover: card lifts to the front, neighbours slide away */
+.cardx:hover,.cardx:focus-visible{transform:translateY(-22px) rotate(0) scale(1.08);z-index:10;box-shadow:0 28px 34px -16px rgba(40,30,20,.55);outline:none}
+.cardx:hover ~ .cardx,.cardx:focus-visible ~ .cardx{translate:38px 0}
+.cardx:has(~ .cardx:hover),.cardx:has(~ .cardx:focus-visible){translate:-38px 0}
+.cardx:focus-visible{box-shadow:0 0 0 3px var(--accent),0 28px 34px -16px rgba(40,30,20,.55)}
+
+/* certificate drawing (replaced by <img> when you add a file) */
+.cert{position:relative;container-type:inline-size;aspect-ratio:1.414/1;border-radius:11px;background:#fffdf8;color:#222;overflow:hidden;display:grid;place-items:center;text-align:center;padding:7%}
+.cert img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.cert.has-img{padding:0}.cert.has-img::before,.cert.has-img::after{display:none}
+.cert::before{content:"";position:absolute;inset:4%;border:1px solid var(--pc);border-radius:4px;opacity:.7}
+.cert::after{content:"";position:absolute;inset:5.5%;border:1px solid var(--pc);border-radius:2px;opacity:.35}
+.cert small{display:block;font-size:clamp(7px,2.4cqw,12px);letter-spacing:.3em;color:#777}
+.cert h3{margin:3% 0 0;font-size:clamp(11px,6cqw,28px);line-height:1.15;font-weight:500}
+.cert .ln{height:1px;width:46%;background:#ccc;margin:6% auto 0}.cert .ln.s{width:30%;margin-top:3%}
+.seal{position:absolute;right:9%;bottom:9%;width:13%;aspect-ratio:1;border-radius:50%;background:var(--pc);box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px var(--pc)}
+
+/* shared caption under the fan */
+.cap{text-align:center;min-height:44px;transition:opacity .25s}
+.cap b{display:block;font-size:16px;font-weight:500}
+.cap span{font-size:13px;color:var(--ink-80)}
+.cap.idle{color:var(--ink-37);font-size:14px;padding-top:10px}
+.cm{display:none}
+
+/* popup */
+dialog{border:1px solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);padding:14px;width:min(760px,92vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+dialog[open]{animation:dlg .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.94)}}
+dialog .cert{border:1px solid var(--ink-37)}
+dialog .cm{display:block;padding:14px 4px 4px}.cm h4{margin:0;font-size:16px;font-weight:500}.cm p{margin:2px 0 0;font-size:13px;color:var(--ink-80)}
+dialog a.btn{display:inline-block;margin:10px 4px 2px;padding:9px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500;font-size:13px;text-decoration:none}
+.x{position:absolute;right:14px;top:14px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+
+/* phones: simple 2-column grid, caption under each card */
+@media(max-width:700px){
+  .fan{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;padding:18px 0;min-height:0}
+  .cardx{width:auto;margin:0;transform:none!important;translate:none!important;padding-bottom:10px;text-align:left}
+  .cardx .cm{display:block;padding:10px 10px 0}.cardx .cm h4{font-size:13px}.cardx .cm p{font-size:12px}
+  .cap,.hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- END CERTIFICATIONS ---- */
+</style>
+</head>
+<body>
+
+
+<section class="certs" aria-labelledby="ct">
+  <div class="certs__head"><h2 id="ct">Certifications</h2><span class="hint">hover, then click one</span></div>
+  <div class="fan" id="fan"></div>
+  <div class="cap idle" id="cap" aria-live="polite">Courses and badges I earned while learning design.</div>
+</section>
+
+<dialog id="dlg" aria-label="Certificate"><button class="x" id="x" aria-label="Close">✕</button><div id="dbody"></div></dialog>
+
+<script>
+(function(){
+  /* >>> EDIT YOUR CERTIFICATES HERE <<<
+     img: file path of your certificate image (e.g. "img/cert1.jpg"), or "" for the drawn placeholder
+     url: link to the credential / verification page, or "" for none  (up to 5 fit nicely) */
+  var CERTS=[
+    {title:'Web Designing Basics',issuer:'Simplilearn SkillUp',date:'Dec 2026',color:'#3b4fd8',img:'images/certificate/4.png',url:''},
+    {title:'2026 Webinar Series on Research: Research Foundation from Idea Generation to Framework Development',issuer:'CSPC Research and Development Services Office',date:'Nov 2026',color:'#3b4fd8',img:'images/certificate/1.png',url:''},
+    {title:'13th Bicol Youth Congress in Information Technology (BYCIT)',issuer:'CSPC Chapter, Camarines Sur Polytechnic Colleges',date:'April 2025',color:'#2f9e6b',img:'images/certificate/3.png',url:''},
+    {title:'Youth Leadership Development 2024: Building Opportunities for Young Leaders of the Present Millenium',issuer:'Camarines Sur Polytechnic Colleges',date:'May 2024',color:'#E8772E',img:'images/certificate/2.png',url:''},
+  ];
+
+  var fan=document.getElementById('fan'),cap=document.getElementById('cap'),idle=cap.textContent;
+  function certHTML(c){
+    return '<div class="cert'+(c.img?' has-img':'')+'" style="--pc:'+c.color+'">'+(c.img?'<img src="'+c.img+'" alt="'+c.title+' certificate" loading="lazy">':
+      '<div><small>CERTIFICATE</small><h3>'+c.title+'</h3><div class="ln"></div><div class="ln s"></div></div><span class="seal"></span>')+'</div>';
+  }
+  function metaHTML(c){return '<div class="cm"><h4>'+c.title+'</h4><p>'+c.issuer+' · '+c.date+'</p></div>'}
+
+  var dlg=document.getElementById('dlg'),body=document.getElementById('dbody');
+  function open(c){
+    body.innerHTML=certHTML(c)+metaHTML(c)+(c.url?'<a class="btn" target="_blank" rel="noopener" href="'+c.url+'">View credential ↗</a>':'');
+    dlg.showModal();
+  }
+  function show(c){cap.classList.remove('idle');cap.innerHTML='<b>'+c.title+'</b><span>'+c.issuer+' · '+c.date+' · click to view</span>'}
+  function reset(){cap.classList.add('idle');cap.textContent=idle}
+
+  CERTS.forEach(function(c,i){
+    var b=document.createElement('button');b.type='button';b.className='cardx';
+    b.style.setProperty('--n',i);b.style.setProperty('--pc',c.color);b.setAttribute('aria-label',c.title+', '+c.issuer);
+    b.innerHTML=certHTML(c)+metaHTML(c);
+    b.addEventListener('pointerenter',function(){show(c)});b.addEventListener('focus',function(){show(c)});
+    b.addEventListener('pointerleave',reset);b.addEventListener('blur',reset);
+    b.addEventListener('click',function(){open(c)});
+    fan.appendChild(b);
+  });
+
+  document.getElementById('x').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+  var t=document.getElementById('tog');
+  t.addEventListener('click',function(){var d=document.body.classList.toggle('dark');t.textContent=d?'Light mode':'Dark mode'});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miguela Antonette | Portfolio</title>
+    <link rel="icon" type="image/png" href="formal pic.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/index.css">
+</head>
+
+<body>
+
+    <main>
+      <section class="home-screen" id="home" aria-label="Home">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="profile">
+            <img src="formal%20pic.png" alt="Miguela's profile photo">
+
+            <div class="profile-info">
+                <h3>Miguela</h3>
+                <p>UI/UX Designer</p>
+            </div>
+        </div>
+
+        <div class="availability">
+            <h3>
+                <span class="status-dot"></span>
+                Open for OJT
+            </h3>
+            <p id="manila-time">10:42 PM · Manila, PH</p>
+        </div>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+        <div class="navigation-wrapper">
+            <button class="robot-icon" type="button" aria-label="Friendly robot" tabindex="0">
+                <span class="robot-eyes" aria-hidden="true">
+                    <span class="robot-eye"></span>
+                    <span class="robot-eye"></span>
+                </span>
+
+                <!-- WORK / PROJECTS -->
+                <svg class="robot-face" icon="bytesize:portfolio" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="7" width="18" height="13" rx="2"/>
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    <path d="M3 13h18"/>
+                </svg>
+
+                <!-- ABOUT -->
+                <svg class="robot-face" icon="bi:person" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+                </svg>
+            </button>
+
+            <nav class="navigation">
+                <a href="#home" class="active">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="about.html">About</a>
+                <a href="https://drive.google.com/file/d/1_58W4rkRUg_W-xIBzOtFDUqKuW6WyDU_/view?usp=sharing"
+                   target="_blank" rel="noopener noreferrer">Resume</a>
+            </nav>
+
+            <div class="controls">
+
+                <!-- THEME BUTTON -->
+                <button class="control-btn" id="theme-toggle" aria-label="Switch to dark theme">
+                    <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42
+                                 M17.65 17.65l1.42 1.42
+                                 M2 12h2 M20 12h2
+                                 M4.93 19.07l1.42-1.42
+                                 M17.65 6.35l1.42-1.42"/>
+                    </svg>
+                    <svg class="theme-icon theme-moon" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.597 0 1.17-.067 1.72-.196a.768.768 0 0 1 .65 1.308A8.117 8.117 0 0 1 8.344 16C3.734 16 0 12.286 0 7.707 0 4.75 1.562 2.155 3.921.672a8.176 8.176 0 0 1 1.97-.889.768.768 0 0 1 .11-.016z"/>
+                        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.52.579.926 1.1 1.1l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.1 1.1l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162a1.734 1.734 0 0 0-1.1-1.1l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.1-1.1l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258a1.16 1.16 0 0 0 .732-.732l.258-.774z"/>
+                    </svg>
+                </button>
+
+                <!-- SOUND BUTTON -->
+                <button class="control-btn" id="sound-toggle" aria-label="Toggle sound">
+                    <svg class="speaker-on" viewBox="0 0 24 24">
+                        <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+                        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                        <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+                    </svg>
+                    <svg class="speaker-off" viewBox="0 0 24 24">
+                        <path d="M11 5L6 9H3v6h3l5 4V5z"/>
+                        <path d="M22 9l-6 6"/>
+                        <path d="M16 9l6 6"/>
+                    </svg>
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="socials">
+                <!-- GITHUB -->
+                <a class="github" href="https://github.com/mglantntte"
+                   target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87
+                                 a3.37 3.37 0 0 0-.94-2.61
+                                 c3.14-.35 6.44-1.54 6.44-7
+                                 A5.44 5.44 0 0 0 20 4.77
+                                 5.07 5.07 0 0 0 19.91 1
+                                 S18.73.65 16 2.48
+                                 a13.38 13.38 0 0 0-7 0
+                                 C6.27.65 5.09 1 5.09 1
+                                 A5.07 5.07 0 0 0 5 4.77
+                                 a5.44 5.44 0 0 0-1.5 3.78
+                                 c0 5.42 3.3 6.61 6.44 7
+                                 A3.37 3.37 0 0 0 9 18.13V22"/>
+                    </svg>
+                </a>
+                <!-- LINKEDIN -->
+                <a class="linkedin" href="https://linkedin.com/"
+                   target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M8 10v7 M8 7v.01 M12 17v-7
+                                 M12 13a3 3 0 0 1 6 0v4"/>
+                    </svg>
+                </a>
+                <!-- EMAIL -->
+                <a class="email" href="mailto:miguelabaluca2004@gmail.com" aria-label="Email">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 6-10 7L2 6"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="footer-right">
+                <p class="page-number">01/04</p>
+                <p class="currently-designing">
+                    Currently designing: [PROJECT NAME]
+                </p>
+            </div>
+        </footer>
+
+      </section>
+      
+
+      <!-- ============================================================
+     SKILLS SECTION
+     Paste this between the closing </section> of .home-screen
+     and the opening <section class="projects-section">.
+     ============================================================ -->
+
+<section class="skills-section" id="skills" aria-labelledby="skills-title">
+  <div class="skills-inner">
+
+    <header class="skills-header">
+      <h2 class="skills-title" id="skills-title">I design it, build it, and make it move.</h2>
+      <p class="skills-lead">UI/UX is my focus, but I can also code the interface and edit the video that goes with it.</p>
+    </header>
+
+    <div class="skills-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="skills-col">
+
+        <!-- DESIGN -->
+        <article class="skill-tile">
+          <svg class="skill-art" viewBox="0 0 300 184" aria-hidden="true" focusable="false">
+            <g transform="translate(-32 -110)">
+              <!-- screen 1 -->
+              <rect class="f-paper s-edge" x="52" y="126" width="100" height="150" rx="10"/>
+              <rect class="f-ink" x="60" y="134" width="30" height="5" rx="2.5"/>
+              <rect class="f-peach" x="60" y="148" width="84" height="50" rx="6"/>
+              <rect class="f-ink" x="60" y="206" width="60" height="6" rx="3"/>
+              <rect class="f-line" x="60" y="218" width="44" height="5" rx="2.5"/>
+              <rect class="f-accent" x="60" y="240" width="84" height="22" rx="7"/>
+              <rect class="f-white" x="86" y="249" width="32" height="4" rx="2"/>
+
+              <!-- screen 2 -->
+              <rect class="f-paper s-edge" x="168" y="136" width="100" height="150" rx="10"/>
+              <circle class="f-sand" cx="184" cy="162" r="8"/>
+              <rect class="f-ink" x="198" y="157" width="50" height="5" rx="2.5"/>
+              <rect class="f-line" x="198" y="167" width="34" height="4" rx="2"/>
+              <circle class="f-peach" cx="184" cy="192" r="8"/>
+              <rect class="f-ink" x="198" y="187" width="46" height="5" rx="2.5"/>
+              <rect class="f-line" x="198" y="197" width="30" height="4" rx="2"/>
+              <circle class="f-accent" cx="184" cy="222" r="8"/>
+              <rect class="f-ink" x="198" y="217" width="52" height="5" rx="2.5"/>
+              <rect class="f-line" x="198" y="227" width="36" height="4" rx="2"/>
+              <circle class="f-accent" cx="194" cy="268" r="3"/>
+              <circle class="f-dot" cx="218" cy="268" r="3"/>
+              <circle class="f-dot" cx="242" cy="268" r="3"/>
+
+              <!-- prototype arrow -->
+              <path d="M144 251C162 251 150 162 164 162" fill="none" stroke="#0D99FF" stroke-width="1.5"/>
+              <circle cx="144" cy="251" r="3" fill="#0D99FF"/>
+              <path d="M160 157l7 5-7 5z" fill="#0D99FF"/>
+
+              <!-- colour swatches -->
+              <circle class="f-peach" cx="302" cy="146" r="10"/>
+              <circle class="f-accent" cx="302" cy="172" r="10"/>
+              <circle class="f-sand" cx="302" cy="198" r="10"/>
+              <circle class="f-ink" cx="302" cy="224" r="10"/>
+            </g>
+          </svg>
+          <div class="skill-caption">
+            <h3>Design</h3>
+            <p>Wireframes to clickable Figma prototypes</p>
+          </div>
+        </article>
+
+               <!-- CERTIFICATIONS -->
+        <a class="skill-tile skill-tile--link"
+                  href="cert-modal.html"
+                  aria-label="View certifications">
+          <svg class="skill-art" viewBox="0 0 300 98" aria-hidden="true" focusable="false">
+            <g transform="translate(-32 -366)">
+              <g transform="rotate(-7 100 416)">
+                <rect class="f-card s-edge" x="52" y="388" width="100" height="60" rx="6"/>
+                <rect class="f-ink" x="62" y="398" width="50" height="5" rx="2.5"/>
+                <rect class="f-line" x="62" y="408" width="66" height="4" rx="2"/>
+                <rect class="f-line" x="62" y="416" width="40" height="4" rx="2"/>
+                <circle class="f-accent" cx="136" cy="432" r="8"/>
+              </g>
+              <g transform="rotate(4 190 416)">
+                <rect class="f-card-warm s-warm" x="140" y="384" width="100" height="60" rx="6"/>
+                <rect class="f-ink" x="150" y="394" width="56" height="5" rx="2.5"/>
+                <rect class="f-warm-line" x="150" y="404" width="70" height="4" rx="2"/>
+                <rect class="f-warm-line" x="150" y="412" width="44" height="4" rx="2"/>
+                <circle class="f-accent" cx="224" cy="428" r="8"/>
+                <path d="M220 428l3 3 5-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="rotate(-3 270 416)">
+                <rect class="f-card s-edge" x="228" y="388" width="88" height="60" rx="6"/>
+                <rect class="f-ink" x="238" y="398" width="46" height="5" rx="2.5"/>
+                <rect class="f-line" x="238" y="408" width="62" height="4" rx="2"/>
+                <rect class="f-line" x="238" y="416" width="36" height="4" rx="2"/>
+                <circle class="f-accent" cx="300" cy="432" r="8"/>
+              </g>
+            </g>
+          </svg>
+          <div class="skill-caption">
+            <h3>Certifications</h3>
+            <p>Training and certificates I’ve earned</p>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="skills-col">
+
+        <!-- little robot peeking over the Build tile -->
+        <span class="skills-peek" aria-hidden="true">
+          <span class="skills-peek-eye"></span>
+          <span class="skills-peek-eye"></span>
+        </span>
+
+        <!-- BUILD -->
+        <article class="skill-tile">
+          <svg class="skill-art" viewBox="0 0 300 104" aria-hidden="true" focusable="false">
+            <g transform="translate(-348 -110)">
+              <rect class="f-dark" x="364" y="126" width="268" height="76" rx="8"/>
+              <circle cx="378" cy="138" r="3" fill="#E8D5C4" opacity=".6"/>
+              <circle cx="390" cy="138" r="3" fill="#E8D5C4" opacity=".6"/>
+              <circle cx="402" cy="138" r="3" fill="#E8D5C4" opacity=".6"/>
+
+              <rect class="f-peach" x="378" y="152" width="46" height="5" rx="2.5"/>
+              <rect class="f-accent" x="430" y="152" width="30" height="5" rx="2.5"/>
+              <rect class="f-sand" x="392" y="164" width="60" height="5" rx="2.5"/>
+              <rect class="f-peach" x="458" y="164" width="24" height="5" rx="2.5"/>
+              <rect class="f-accent" x="392" y="176" width="34" height="5" rx="2.5"/>
+              <rect x="432" y="176" width="50" height="5" rx="2.5" fill="#FEF7F0" opacity=".8"/>
+              <rect class="f-peach" x="378" y="188" width="28" height="5" rx="2.5"/>
+
+              <!-- rendered output -->
+              <rect x="540" y="148" width="80" height="46" rx="6" fill="#FEF7F0"/>
+              <rect x="548" y="156" width="40" height="5" rx="2.5" fill="#1a1a1a"/>
+              <rect x="548" y="166" width="56" height="4" rx="2" fill="#e8d9c9"/>
+              <rect class="f-accent" x="548" y="176" width="34" height="12" rx="4"/>
+            </g>
+          </svg>
+          <div class="skill-caption">
+            <h3>Build</h3>
+            <p>Front-end pages that match the design</p>
+          </div>
+        </article>
+
+        <!-- MOVE -->
+        <article class="skill-tile">
+          <svg class="skill-art" viewBox="0 0 300 178" aria-hidden="true" focusable="false">
+            <g transform="translate(-348 -286)">
+              <!-- vertical reel -->
+              <rect class="f-dark" x="368" y="306" width="84" height="140" rx="10"/>
+              <circle class="f-peach" cx="410" cy="358" r="16"/>
+              <path class="f-dark" d="M405 350v16l14-8z"/>
+              <rect x="378" y="414" width="64" height="6" rx="3" fill="#FEF7F0"/>
+              <rect class="f-accent" x="388" y="426" width="44" height="6" rx="3"/>
+
+              <!-- timeline clips -->
+              <rect class="f-accent" x="468" y="326" width="52" height="22" rx="4"/>
+              <rect class="f-peach" x="524" y="326" width="38" height="22" rx="4"/>
+              <rect class="f-sand" x="566" y="326" width="50" height="22" rx="4"/>
+              <rect class="f-peach" x="468" y="354" width="30" height="22" rx="4"/>
+              <rect class="f-accent" x="502" y="354" width="72" height="22" rx="4"/>
+              <rect class="f-peach" x="578" y="354" width="38" height="22" rx="4"/>
+
+              <!-- waveform -->
+              <path transform="translate(0 6)" fill="none" stroke="#D9622B" stroke-width="2" stroke-linecap="round"
+                    d="M470 396v-3M476 399v-9M482 397v-6M488 401v-10M494 398v-8M500 396v-3M506 400v-10M512 402v-14M518 397v-6M524 399v-9M530 404v-12M536 398v-8M542 396v-3M548 401v-10M554 399v-9M560 397v-6M566 402v-14M572 400v-10M578 396v-3M584 398v-8M590 401v-10M596 397v-6M602 399v-9M608 404v-12M614 398v-8"/>
+
+              <!-- playhead -->
+              <line x1="540" y1="314" x2="540" y2="424" stroke="#FF4D8D" stroke-width="1.5"/>
+              <path d="M534 310h12l-6 8z" fill="#FF4D8D"/>
+              <text class="skill-time" x="468" y="444">00:12</text>
+            </g>
+          </svg>
+          <div class="skill-caption">
+            <h3>Move</h3>
+            <p>Short videos and reels, cut with captions</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+      <div class="project-line-flow">
+      <section class="projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="projects-frame">
+          <h1 class="projects-title" id="projects-title">PROJECTS</h1>
+          <div class="projects-embed-wrap">
+            <iframe
+              class="projects-embed"
+              src="project.html?embed"
+              title="Project portfolio"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+       <section class="tools-section" aria-label="Tools I use">
+        <iframe
+          class="tools-embed"
+          src="tools.html?embed"
+          title="Tools I use"
+          loading="lazy"
+        ></iframe>
+      </section>
+
+       <section class="github-section" aria-label="Tinkering with code">
+        <iframe
+          class="tools-embed"
+          src="github.html?embed"
+          title="Tinkering with code"
+          loading="lazy"
+        ></iframe>
+      </section>
+
+      <section class="last-section" aria-label="Portfolio footer">
+        <div class="last-embed-wrap">
+          <iframe
+            class="last-embed"
+            src="last.html?embed"
+            title="Miguela’s UI city footer"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

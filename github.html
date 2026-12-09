@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub activity</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--ink:#000;--ink-80:rgba(0,0,0,.8);--ink-37:rgba(0,0,0,.37);--line:rgba(0,0,0,.12);
+--l0:#efefef;--l0b:#e3e3e3;--l1:#b9c0f2;--l2:#8c98e8;--l3:#5a6be0;--l4:#3b4fd8;--link:#3b4fd8;--s:18px;--g:6px}
+body.dark{--bg:#151515;--ink:#fff8f1;--ink-80:rgba(255,248,241,.8);--ink-37:rgba(255,248,241,.5);--line:rgba(255,248,241,.14);
+--l0:#262626;--l0b:#313131;--l1:#3a4180;--l2:#5361c9;--l3:#7c8bf0;--l4:#aab4ff;--link:#9aa6ff}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px Inter,system-ui,sans-serif;min-height:100vh;display:grid;align-content:center;transition:background .3s,color .3s}
+
+/* ---- GITHUB GRAPH (copy from here) ---- */
+.gh{max-width:955px;margin:0 auto;padding:40px 22px;width:100%}
+.gh__title{margin:0 0 18px;font-size:18px;font-weight:500}
+.gh__body{display:flex;gap:10px}
+.gh__days{display:grid;grid-template-rows:repeat(7,var(--s));gap:var(--g);margin-top:calc(22px + var(--g));font-size:12px;color:var(--ink-37);flex:none;width:30px}
+.gh__days span{line-height:var(--s)}
+.gh__scroll{overflow-x:auto;flex:1;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--ink-37) transparent}
+.gh__grid{display:grid;grid-auto-flow:column;grid-template-rows:22px repeat(7,var(--s));grid-auto-columns:var(--s);gap:var(--g);width:max-content}
+.m{grid-row:1;font-size:12px;color:var(--ink-37);white-space:nowrap;line-height:16px;align-self:start}
+.c{width:var(--s);height:var(--s);border-radius:5px;background:var(--l0);border:1px solid var(--l0b);transition:transform .15s,box-shadow .15s}
+.c[data-l="1"]{background:var(--l1);border-color:transparent}
+.c[data-l="2"]{background:var(--l2);border-color:transparent}
+.c[data-l="3"]{background:var(--l3);border-color:transparent}
+.c[data-l="4"]{background:var(--l4);border-color:transparent}
+.c.e{visibility:hidden}
+.c:not(.e){animation:pop .45s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i)*14ms)}
+.c:not(.e):hover{transform:scale(1.35);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--ink-37);position:relative;z-index:2}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+.gh__foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:14px;color:var(--ink-80)}
+.gh__foot b{font-weight:500;color:var(--ink)}
+.gh__foot a{color:var(--link)}.gh__foot a:hover{text-decoration:underline}
+.gh__foot .dot{margin:0 6px;color:var(--ink-37)}
+.legend{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-80)}
+.legend i{width:16px;height:16px;border-radius:4px;background:var(--l0);border:1px solid var(--l0b)}
+.legend i[data-l="1"]{background:var(--l1)}.legend i[data-l="2"]{background:var(--l2)}.legend i[data-l="3"]{background:var(--l3)}.legend i[data-l="4"]{background:var(--l4)}
+.legend i[data-l]{border-color:transparent}
+.gh__err{font-size:13px;color:var(--ink-80);margin:10px 0 0;display:none}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font:500 12px/1 Inter;padding:8px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-100%) translateY(-8px);transition:opacity .15s}
+.tip.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.c:not(.e){animation:none}}
+/* ---- END GITHUB GRAPH ---- */
+
+.tog{position:fixed;top:16px;right:16px;height:40px;padding:0 14px;border:1px solid var(--ink-37);border-radius:7px;background:var(--bg);color:var(--ink);font:300 14px Inter;cursor:pointer}
+</style>
+</head>
+<body>
+
+<section class="gh" id="gh" aria-labelledby="gh-title">
+  <h2 class="gh__title" id="gh-title">GitHub activity</h2>
+  <div class="gh__body">
+    <div class="gh__days" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+    <div class="gh__scroll" id="scroll"><div class="gh__grid" id="grid" role="img" aria-label="GitHub contribution graph"></div></div>
+  </div>
+  <p class="gh__err" id="err">Couldn't load the live data right now. You can still see my work on GitHub.</p>
+  <div class="gh__foot">
+    <div><b id="total">...</b> contributions<span class="dot">·</span><span id="range"></span> <a id="link" target="_blank" rel="noopener">github.com ↗</a></div>
+    <div class="legend">Less <i></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</div>
+  </div>
+</section>
+<div class="tip" id="tip"></div>
+
+<script>
+(function(){
+  /* >>> change this to your GitHub username <<< */
+  var USER='mglantntte';
+
+  var grid=document.getElementById('grid'),scroll=document.getElementById('scroll'),tip=document.getElementById('tip');
+  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var link=document.getElementById('link');
+  link.href='https://github.com/'+USER;link.textContent='github.com/'+USER+' ↗';
+
+  function fmt(d){return MONTHS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()}
+
+  function render(days){
+    grid.innerHTML='';
+    var first=new Date(days[0].date+'T00:00:00'),pad=first.getDay(); /* 0 = Sunday */
+    var cells=[],i;
+    for(i=0;i<pad;i++)cells.push(null);
+    days.forEach(function(d){cells.push(d)});
+    var weeks=Math.ceil(cells.length/7),total=0,lastLabel=-9;
+
+    /* month labels (row 1) */
+    for(var w=0;w<weeks;w++){
+      for(var r=0;r<7;r++){
+        var d=cells[w*7+r];
+        if(d&&(d.date.slice(8)==='01'||(w===0&&r===0))){
+          if(w-lastLabel>=3){
+            var m=document.createElement('span');m.className='m';
+            m.textContent=MONTHS[new Date(d.date+'T00:00:00').getMonth()];
+            m.style.gridColumn=(w+1);m.style.gridRow=1;grid.appendChild(m);lastLabel=w;
+          }
+          break;
+        }
+      }
+    }
+    /* cells */
+    cells.forEach(function(d,idx){
+      var c=document.createElement('div'),w=Math.floor(idx/7),r=idx%7;
+      c.style.gridColumn=(w+1);c.style.gridRow=(r+2);c.style.setProperty('--i',Math.min(w,60));
+      if(!d){c.className='c e'}
+      else{
+        c.className='c';c.dataset.l=d.level;total+=d.count;
+        c.dataset.tip=(d.count===0?'No contributions':d.count+' contribution'+(d.count>1?'s':''))+' on '+fmt(new Date(d.date+'T00:00:00'));
+      }
+      grid.appendChild(c);
+    });
+    document.getElementById('total').textContent=total.toLocaleString();
+    var a=new Date(days[0].date+'T00:00:00'),b=new Date(days[days.length-1].date+'T00:00:00');
+    document.getElementById('range').textContent=MONTHS[a.getMonth()]+' '+a.getFullYear()+' - '+MONTHS[b.getMonth()]+' '+b.getFullYear();
+    scroll.scrollLeft=scroll.scrollWidth; /* start at the most recent weeks */
+  }
+
+  /* tooltip */
+  grid.addEventListener('pointerover',function(e){
+    var c=e.target.closest('.c');if(!c||c.classList.contains('e')){tip.classList.remove('on');return}
+    var r=c.getBoundingClientRect();tip.textContent=c.dataset.tip;
+    tip.style.left=(r.left+r.width/2)+'px';tip.style.top=r.top+'px';tip.classList.add('on');
+  });
+  grid.addEventListener('pointerleave',function(){tip.classList.remove('on')});
+  scroll.addEventListener('scroll',function(){tip.classList.remove('on')});
+
+  /* load real data: free public API that reads your public GitHub contributions (no token needed) */
+  fetch('https://github-contributions-api.jogruber.de/v4/'+USER+'?y=last')
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(j){
+      var days=(j.contributions||[]).slice().sort(function(a,b){return a.date<b.date?-1:1});
+      if(!days.length)throw 0;render(days);
+    })
+    .catch(function(){
+      /* fallback: empty grid so the layout still looks right */
+      var days=[],d=new Date();d.setDate(d.getDate()-364);
+      for(var i=0;i<365;i++){days.push({date:d.toISOString().slice(0,10),count:0,level:0});d.setDate(d.getDate()+1)}
+      render(days);document.getElementById('total').textContent='0';
+      document.getElementById('err').style.display='block';
+    });
+
+  /* theme toggle (demo only; your site's own toggle adds body.dark) */
+  var t=document.getElementById('tog');
+  t.addEventListener('click',function(){var d=document.body.classList.toggle('dark');t.textContent=d?'Light mode':'Dark mode'});
+})();
+</script>
+</body>
+</html>

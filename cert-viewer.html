@@ -1,0 +1,220 @@
+<!-- ============================================================
+     CERTIFICATE VIEWER (all in one: HTML + CSS + JS)
+
+     1) In index.html, change ONLY the opening tag of the
+        Certifications tile:
+            <article class="skill-tile">
+        to
+            <article class="skill-tile skill-tile--link" id="open-certs"
+                     role="button" tabindex="0" aria-haspopup="dialog"
+                     aria-label="Certifications, opens viewer">
+
+     2) Paste this whole file right before:
+            <script src="script.js" defer></script>
+
+     3) Edit the CERTS list near the bottom (your certificates),
+        and put the images in a "certificates" folder next to index.html.
+     ============================================================ -->
+
+<style>
+/* clickable tile */
+.skill-tile--link { cursor: pointer; }
+.skill-tile--link:hover { border-color: var(--sub, #555); }
+.skill-tile--link:focus-visible { outline: 2px solid var(--text, #000); outline-offset: 4px; }
+
+/* viewer */
+.cert-viewer {
+    width: calc(100% - 32px);
+    max-width: 720px;
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    color: #FEF7F0;
+    background: transparent;
+    border: 0;
+    font-family: 'Inter', sans-serif;
+}
+.cert-viewer::backdrop { background: rgba(26, 26, 26, 0.85); }
+.cert-viewer[open] { animation: certFade 0.2s ease; }
+@keyframes certFade { from { opacity: 0; } to { opacity: 1; } }
+
+.cert-viewer-close,
+.cert-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: #FEF7F0;
+    background: transparent;
+    border: 1px solid rgba(254, 247, 240, 0.35);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+.cert-viewer-close:hover,
+.cert-nav-btn:hover { border-color: rgba(254, 247, 240, 0.8); }
+.cert-viewer-close:focus-visible,
+.cert-nav-btn:focus-visible { outline: 2px solid #FEF7F0; outline-offset: 2px; }
+.cert-viewer-close svg,
+.cert-nav-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.cert-viewer-close { position: absolute; top: -52px; right: 0; width: 36px; height: 36px; }
+.cert-nav-btn { width: 34px; height: 34px; }
+
+.cert-figure { margin: 0; }
+.cert-viewer-img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 70vh;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+.cert-viewer-fallback { display: block; width: 100%; max-height: 70vh; border-radius: 10px; }
+.cert-viewer-img[hidden],
+.cert-viewer-fallback[hidden],
+.cert-nav[hidden] { display: none; }
+
+.cert-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.cert-caption-text { min-width: 0; }
+.cert-viewer-title { font-size: 15px; font-weight: 500; line-height: 1.3; margin-bottom: 2px; }
+.cert-viewer-meta,
+.cert-count { font-size: 12px; color: rgba(254, 247, 240, 0.7); }
+.cert-nav { flex: none; display: flex; align-items: center; gap: 8px; }
+.cert-count { margin-right: 4px; }
+
+@media (max-width: 480px) { .cert-caption { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) {
+    .cert-viewer[open] { animation: none; }
+    .cert-viewer-close,
+    .cert-nav-btn { transition: none; }
+}
+</style>
+
+<dialog class="cert-viewer" id="cert-viewer" aria-label="Certifications">
+
+  <button class="cert-viewer-close" type="button" id="cert-close" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+
+  <figure class="cert-figure">
+    <img class="cert-viewer-img" id="cert-img" alt="">
+
+    <svg class="cert-viewer-fallback" id="cert-fallback" viewBox="0 0 520 360" role="img"
+         aria-label="Certificate image not added yet" hidden>
+      <rect width="520" height="360" rx="10" fill="#ffffff"/>
+      <rect x="14" y="14" width="492" height="332" rx="6" fill="none" stroke="#e8d9c9" stroke-width="1.5"/>
+      <rect x="190" y="52" width="140" height="8" rx="4" fill="#e8d9c9"/>
+      <rect x="140" y="82" width="240" height="14" rx="7" fill="#1a1a1a"/>
+      <rect x="170" y="116" width="180" height="6" rx="3" fill="#e8d9c9"/>
+      <rect x="120" y="164" width="280" height="12" rx="6" fill="#1a1a1a"/>
+      <rect x="150" y="196" width="220" height="6" rx="3" fill="#e8d9c9"/>
+      <rect x="160" y="210" width="200" height="6" rx="3" fill="#e8d9c9"/>
+      <rect x="130" y="224" width="260" height="6" rx="3" fill="#e8d9c9"/>
+      <line x1="70" y1="298" x2="190" y2="298" stroke="#cfc3b6"/>
+      <line x1="330" y1="298" x2="450" y2="298" stroke="#cfc3b6"/>
+      <circle cx="260" cy="290" r="26" fill="#D9622B"/>
+      <path d="M249 290l8 8 14-16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <figcaption class="cert-caption">
+      <div class="cert-caption-text">
+        <p class="cert-viewer-title" id="cert-title"></p>
+        <p class="cert-viewer-meta" id="cert-meta"></p>
+      </div>
+      <div class="cert-nav" id="cert-nav">
+        <span class="cert-count" id="cert-count"></span>
+        <button class="cert-nav-btn" type="button" id="cert-prev" aria-label="Previous certificate">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="cert-nav-btn" type="button" id="cert-next" aria-label="Next certificate">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </figcaption>
+  </figure>
+</dialog>
+
+<script>
+(() => {
+    // EDIT THIS LIST: one line per certificate.
+    const CERTS = [
+        { title: 'Certificate title', issuer: 'Issuer', year: '2024', src: 'certificates/cert-1.jpg' },
+        { title: 'Certificate title', issuer: 'Issuer', year: '2024', src: 'certificates/cert-2.jpg' },
+        { title: 'Certificate title', issuer: 'Issuer', year: '2023', src: 'certificates/cert-3.jpg' }
+    ];
+
+    const tile = document.getElementById('open-certs');
+    const viewer = document.getElementById('cert-viewer');
+    if (!tile || !viewer || !CERTS.length) return;
+
+    const img = document.getElementById('cert-img');
+    const fallback = document.getElementById('cert-fallback');
+    const titleEl = document.getElementById('cert-title');
+    const metaEl = document.getElementById('cert-meta');
+    const countEl = document.getElementById('cert-count');
+    const nav = document.getElementById('cert-nav');
+    let current = 0;
+
+    function showFallback() {
+        img.hidden = true;
+        fallback.hidden = false;
+    }
+
+    function show(index) {
+        current = (index + CERTS.length) % CERTS.length;
+        const cert = CERTS[current];
+        const meta = cert.issuer + ', ' + cert.year;
+
+        titleEl.textContent = cert.title;
+        metaEl.textContent = meta;
+        countEl.textContent = (current + 1) + ' of ' + CERTS.length;
+        nav.hidden = CERTS.length < 2;
+
+        img.alt = cert.title + ', ' + meta;
+        img.hidden = false;
+        fallback.hidden = true;
+        img.src = cert.src;
+    }
+
+    img.addEventListener('error', showFallback);
+
+    function openViewer() {
+        show(0);
+        viewer.showModal();
+        document.documentElement.style.overflow = 'hidden';
+    }
+
+    tile.addEventListener('click', openViewer);
+    tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openViewer();
+        }
+    });
+
+    viewer.addEventListener('close', () => {
+        document.documentElement.style.overflow = '';
+    });
+
+    document.getElementById('cert-prev').addEventListener('click', () => show(current - 1));
+    document.getElementById('cert-next').addEventListener('click', () => show(current + 1));
+    document.getElementById('cert-close').addEventListener('click', () => viewer.close());
+
+    viewer.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+    });
+
+    viewer.addEventListener('click', (e) => {
+        if (e.target === viewer) viewer.close();
+    });
+})();
+</script>

@@ -1,0 +1,317 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #FFF8F1;
+  --ink: #000;
+  --ink-80: rgba(0, 0, 0, 0.8);
+  --ink-37: rgba(0, 0, 0, 0.37);
+  --chip: #D9D9D9;
+  --frame-w: 955px;   /* Line 1 (x=244) hanggang Line 2 (x=1198) */
+}
+
+body.dark {
+  --bg: #151515;
+  --ink: #fff8f1;
+  --ink-80: rgba(255, 248, 241, 0.8);
+  --ink-37: rgba(255, 248, 241, 0.5);
+  --chip: #343434;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* ---------- Bands (full-width horizontal lines) + Frame (vertical lines) ---------- */
+.band { border-bottom: 1px solid var(--ink-80); }
+
+.frame {
+  width: 100%;
+  max-width: var(--frame-w);
+  margin-inline: auto;
+  border-inline: 1px solid var(--ink-80);
+}
+
+/* ---------- Header ---------- */
+.band--head,
+.band--projects {
+  position: relative;
+  border-bottom: 0;
+}
+
+.band--head::after,
+.band--projects::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.2) 2%,
+    #000 19%,
+    rgba(0, 0, 0, 0.92) 79%,
+    rgba(255, 255, 255, 0.79) 94%
+  );
+}
+
+body.dark .band--head::after,
+body.dark .band--projects::after {
+  background: linear-gradient(
+    90deg,
+    rgba(21, 21, 21, 0.2) 2%,
+    #fff8f1 19%,
+    rgba(255, 248, 241, 0.92) 79%,
+    rgba(21, 21, 21, 0.79) 94%
+  );
+}
+
+.band--head .frame {
+  position: relative;
+  min-height: 190px;
+  padding: 55px 21px 18px;
+}
+
+/* Navigation stays at the top of the project page header. */
+.nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 29px;
+  height: 60px;
+  margin-inline: auto;
+  width: max-content;
+  max-width: 100%;
+  transform: translateX(-50%);
+}
+
+.nav__icon-box,
+.nav__links,
+.nav__tools {
+  height: 60px;
+  background: var(--bg);
+  border: 1px solid var(--ink-37);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+}
+
+.nav__icon-box { width: 60px; justify-content: center; }
+
+.nav__links {
+  width: 372px;
+  justify-content: center;
+  gap: 29px;
+  font-size: 16px;
+  line-height: 19px;
+}
+.nav__links a { font-weight: 300; }
+.nav__links a[aria-current="page"] { font-weight: 500; }
+.nav__links a:hover { font-weight: 500; }
+
+.nav__tools {
+  width: 107px;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink-37);
+}
+.nav__tools button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.nav__tools button:hover { color: var(--ink); }
+.nav__tools .theme-moon {
+  display: none;
+  fill: currentColor;
+  stroke: none;
+}
+body.dark .nav__tools .theme-sun { display: none; }
+body.dark .nav__tools .theme-moon { display: block; }
+
+.page-title {
+  margin: 9px 0 0;
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 500;
+}
+
+/* ---------- Projects ---------- */
+.band--projects .frame {
+  min-height: 753px;                 /* 190 -> 943 */
+}
+
+.project {
+  position: relative;
+  animation: projectRiseIn 0.7s cubic-bezier(0.2, 0.7, 0.25, 1) 0.1s both;
+}
+
+.project::after {
+  content: "";
+  position: absolute;
+  left: calc((100% - 100vw) / 2);
+  bottom: 0;
+  width: 100vw;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 2%,
+    var(--ink-37) 19%,
+    var(--ink-37) 79%,
+    transparent 94%
+  );
+  pointer-events: none;
+}
+
+@keyframes projectRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.project__media {
+  width: 100%;
+  /* Walang fixed height. Susunod sa video. */
+}
+
+.project__media video,
+.project__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project__media iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1132 / 557;
+  border: 0;
+}
+
+/* placeholder lang habang wala pang video; burahin pag meron na */
+.project__placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  color: var(--ink-37);
+  font-size: 20px;
+}
+
+.project__info {
+  border-top: 1px solid var(--ink);  /* Line 5 */
+  padding: 12px 22px 20px;
+}
+
+.project__title {
+  margin: 0;
+  max-width: 830px;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 500;
+}
+
+.project__desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-80);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  padding-left: 12px;
+}
+.tags li {
+  background: var(--chip);
+  border-radius: 12px;
+  padding: 4px 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- Footer ---------- */
+.band--foot { border-bottom: 0; }
+.band--foot .frame { height: 60px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .frame { border-inline: 0; }
+}
+
+@media (max-width: 720px) {
+  .band--head .frame { min-height: 0; padding: 24px 16px 16px; }
+  .nav { gap: 8px; width: calc(100vw - 32px); }
+  .nav__links { flex: 1; width: auto; gap: 14px; font-size: 14px; }
+  .nav__tools { width: auto; padding-inline: 8px; }
+  .page-title { font-size: 32px; margin-top: 24px; }
+  .project__info { padding: 12px 16px 18px; }
+  .project__title { font-size: 14px; line-height: 19px; }
+  .project__desc, .tags li { font-size: 13px; line-height: 18px; }
+  .tags { gap: 10px; margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project { animation: none; }
+}
+
+html.is-embedded,
+html.is-embedded body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.is-embedded .band--head,
+html.is-embedded .band--foot,
+html.is-embedded .band--projects::after {
+  display: none;
+}
+
+html.is-embedded .band--projects .frame {
+  min-height: 0;
+}
+
+html.is-embedded .project {
+  animation: none;
+}
+
+.project__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.project__link .project__info {
+  color: inherit;
+}
+
+.project__link:hover .project__title {
+  text-decoration: underline;
+}
+
+

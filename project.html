@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · preview</title>
+<link rel="icon" type="image/png" href="formal pic.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--ink:#000;--ink-80:rgba(0,0,0,.8);--ink-37:rgba(0,0,0,.37);--chip:#D9D9D9;--bn:#F5E6D6;--card:#FFFDFA;--frame-w:955px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.dark{--bg:#151515;--ink:#fff8f1;--ink-80:rgba(255,248,241,.8);--ink-37:rgba(255,248,241,.5);--chip:#343434;--bn:#211d1a;--card:#2b2622}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+html{overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar{display:none}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font:300 16px Inter,system-ui,sans-serif;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}
+.frame{width:100%;max-width:var(--frame-w);margin-inline:auto;border-inline:1px solid var(--ink-80)}
+.nav{position:fixed;top:16px;left:50%;z-index:10;display:flex;justify-content:center;align-items:center;gap:29px;height:60px;width:max-content;max-width:100%;transform:translateX(-50%)}
+.nav__icon-box,.nav__links,.nav__tools{height:60px;background:var(--bg);border:1px solid var(--ink-37);border-radius:7px;display:flex;align-items:center}
+.nav__icon-box{width:60px;justify-content:center}
+.nav__icon-box svg{width:30px;height:30px}
+.nav__links{width:372px;justify-content:center;gap:29px;font-size:16px;line-height:19px}
+.nav__links a{font-weight:300}
+.nav__links a[aria-current="page"],.nav__links a:hover{font-weight:500}
+.nav__tools{width:107px;justify-content:center;gap:8px;color:var(--ink-37)}
+.nav__tools button{background:none;border:0;padding:0;color:inherit;cursor:pointer;display:grid;place-items:center}
+.nav__tools button:hover{color:var(--ink)}
+.nav__tools svg{width:30px;height:30px}
+.theme-moon{display:none;fill:currentColor;stroke:none}
+body.dark .theme-sun{display:none}body.dark .theme-moon{display:block}
+.head{border-bottom:1px solid var(--ink-80)}
+.head .frame{padding:96px 21px 18px}
+h1{margin:0;font-size:40px;line-height:48px;font-weight:500}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* project row */
+.project{position:relative;border-bottom:1px solid var(--ink-37)}
+.project>a{display:block}
+.info{border-top:1px solid var(--ink);padding:12px 22px 20px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.title{margin:0;max-width:760px;font-size:18px;line-height:25px;font-weight:500}
+.project>a:hover .title{text-decoration:underline}
+.meta{font-size:13px;color:var(--ink-80);white-space:nowrap}
+.desc{margin:6px 0 0;font-size:14px;line-height:21px;color:var(--ink-80)}
+.bot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:12px;padding-left:12px}
+.tags li{background:var(--chip);border-radius:12px;padding:4px 8px;font-size:14px;line-height:20px}
+.cta{font-size:14px;font-weight:500;display:flex;gap:8px;align-items:center;opacity:0;transform:translateX(-8px);transition:.3s}
+.cta span{display:inline-block;transition:transform .3s}
+.project>a:hover .cta,.project>a:focus-visible .cta{opacity:1;transform:none}
+.project>a:hover .cta span{transform:translate(3px,-3px)}
+@media(hover:none){.cta{opacity:1;transform:none}}
+
+/* banners: sizes in cqw so they scale */
+.banner{position:relative;container-type:inline-size;overflow:hidden;background:var(--bn);--mx:0;--my:0}
+.wide{aspect-ratio:1132/557}.half{aspect-ratio:330/277}
+.banner::before{content:"";position:absolute;inset:-10px;background-image:linear-gradient(var(--ink-37) 1px,transparent 1px),linear-gradient(90deg,var(--ink-37) 1px,transparent 1px);background-size:8cqw 8cqw;opacity:.12;transform:translate(calc(var(--mx)*-6px),calc(var(--my)*-6px));transition:transform .3s}
+.bt{position:absolute;left:7cqw;top:7cqw;z-index:3;max-width:62cqw}
+.bt h3{margin:0;font-size:8cqw;line-height:1.05;font-weight:500;letter-spacing:-.02em}
+.bt p{margin:2.4cqw 0 0;font-size:3.3cqw;line-height:1.45;color:var(--ink-80)}
+.l{position:absolute;transition:transform .25s ease-out;transform:translate(calc(var(--mx)*var(--d)*1px),calc(var(--my)*var(--d)*1px)) rotate(var(--r,0deg))}
+.dot{display:inline-block;width:2.2cqw;height:2.2cqw;border-radius:50%;background:var(--pc);margin-right:1.6cqw}
+.arr{position:absolute;right:4cqw;top:4cqw;z-index:6;width:9cqw;height:9cqw;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:4cqw;opacity:0;transform:scale(.6) rotate(-45deg);transition:.3s cubic-bezier(.3,1.5,.5,1)}
+.project>a:hover .arr,.project>a:focus-visible .arr{opacity:1;transform:none}
+@media(hover:none){.arr{opacity:1;transform:none}}
+
+/* A: phone peeking from the bottom */
+.A{--pc:#E8772E}
+.phone{--d:12;--r:-4deg;right:9cqw;top:36cqw;width:36cqw;height:70cqw;border:1px solid var(--ink);border-radius:6cqw;background:var(--card);padding:2.6cqw;z-index:2}
+.phone .sc{display:flex;flex-direction:column;gap:2.2cqw}
+.sc .h{height:2cqw;width:40%;background:var(--ink);border-radius:9cqw}
+.sc .hero{height:17cqw;border-radius:3.4cqw;background:var(--pc);position:relative;overflow:hidden}
+.sc .hero::after{content:"";position:absolute;right:-5cqw;bottom:-5cqw;width:15cqw;height:15cqw;border-radius:50%;background:rgba(255,255,255,.35);animation:breathe 4s ease-in-out infinite}
+.sc .row{display:flex;gap:2cqw;align-items:center}
+.sc .av{width:6cqw;height:6cqw;border-radius:1.8cqw;background:var(--chip);flex:none}
+.sc .ln{height:1.8cqw;border-radius:9cqw;background:var(--chip);flex:1}.sc .ln.s{flex:.6}
+@keyframes breathe{50%{transform:scale(1.25)}}
+.chip{background:var(--card);border:1px solid var(--ink);border-radius:9cqw;padding:1.4cqw 3.2cqw;font-size:3.3cqw;font-weight:500;z-index:4;white-space:nowrap}
+.c1{--d:26;--r:-3deg;left:7cqw;top:42cqw}
+.c2{--d:20;--r:3deg;left:14cqw;top:55cqw}
+.c3{--d:30;--r:-2deg;left:6cqw;top:68cqw}
+
+/* B: dashboard */
+.B{--pc:#2F6FEB}
+.panel{background:var(--card);border:1px solid var(--ink);border-radius:3cqw;padding:3.2cqw;z-index:2}
+.pc1{--d:10;--r:-1.5deg;left:7cqw;top:34cqw;width:56cqw;height:30cqw}
+.pc2{--d:22;--r:3deg;right:6cqw;top:30cqw;width:31cqw;height:25cqw;z-index:3}
+.pc3{--d:16;--r:1.5deg;left:15cqw;top:62cqw;width:62cqw;height:26cqw}
+.lab{font-size:2.8cqw;color:var(--ink-80)}
+.big{font-size:9cqw;font-weight:500;line-height:1.1;margin-top:1.4cqw;letter-spacing:-.02em}
+.pc1 svg{width:100%;height:17cqw;margin-top:1.6cqw;overflow:visible}
+.pc1 path{fill:none;stroke:var(--pc);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.banner.go .pc1 path{animation:draw 1.6s ease-out}
+@keyframes draw{from{stroke-dashoffset:1}}
+.bars{display:flex;align-items:flex-end;gap:2cqw;height:6cqw;margin-top:2cqw}
+.bars i{flex:1;background:var(--chip);border-radius:1cqw;height:var(--h);transition:height .5s cubic-bezier(.3,1.4,.5,1),background .3s}
+.banner:hover .bars i{height:calc(100% - var(--h) + 15%);background:var(--pc)}
+.tk{display:flex;gap:2cqw;align-items:center;font-size:3.1cqw;margin-top:2cqw}
+.tk:first-child{margin-top:0}
+.tk b{width:4.2cqw;height:4.2cqw;border-radius:1cqw;border:1px solid var(--ink);flex:none;display:grid;place-items:center;font-size:2.6cqw;font-weight:500}
+.tk b.on{background:var(--pc);border-color:var(--pc);color:#fff}
+
+/* two-up row */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-bottom:1px solid var(--ink-37)}
+.pair .project{border-bottom:0}
+.pair .info{border-top:0;padding:12px 10px 18px}
+.pair .title{font-size:16px;line-height:22px}
+.pair .tags{gap:8px;padding-left:0;margin-top:12px;display:flex;flex-wrap:wrap}
+.pair .tags li{font-size:13px;padding:3px 10px}
+.banner iframe{position:absolute;inset:0;width:100%;height:100%;border:0;overflow:hidden;display:block}
+@media(max-width:1000px){.frame{border-inline:0}}
+@media(max-width:720px){.nav{gap:8px;width:calc(100vw - 32px)}.nav__links{flex:1;width:auto;gap:14px;font-size:14px}.nav__tools{width:auto;padding-inline:8px}.pair{grid-template-columns:1fr;gap:28px;padding-bottom:12px}.head .frame{padding:84px 16px 16px}h1{font-size:32px}.info{padding:12px 16px 18px}.title{font-size:14px;line-height:19px}.meta{display:none}.desc,.tags li{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+
+
+<main><div class="frame">
+
+  <article class="project">
+    <div class="banner wide P">
+      <iframe src="Pawpon%20banner.html?embed" title="Interactive Pawpon project banner" loading="lazy" scrolling="no"></iframe>
+    </div>
+    <div class="info">
+      <div class="top"><h2 class="title">Pawpon: A Web-based Adoption and Donation System for Animal Welfare Organizations</h2><span class="meta">2026 · Capstone</span></div>
+      <p class="desc">Made finding the right pet easier for adopters</p>
+      <div class="bot"><ul class="tags"><li>Web app</li><li>Matchmaking</li><li>Capstone</li></ul><span class="cta">View case study <span>↗</span></span></div>
+    </div>
+  </a></article>
+
+  <div class="pair">
+  <article class="project"><a href="#">
+    <div class="banner half A">
+      <span class="arr">↗</span>
+      <div class="bt"><h3>[Project 2 name]</h3><p>One-line result, e.g. booking in 3 steps.</p></div>
+      <div class="l phone"><div class="sc"><div class="h"></div><div class="hero"></div>
+        <div class="row"><div class="av"></div><div class="ln"></div></div><div class="row"><div class="av"></div><div class="ln s"></div></div><div class="row"><div class="av"></div><div class="ln"></div></div></div></div>
+      <span class="l chip c1"><span class="dot"></span>Onboarding</span>
+      <span class="l chip c2"><span class="dot"></span>Prototype</span>
+      <span class="l chip c3"><span class="dot"></span>User tested</span>
+    </div>
+    <div class="info">
+      <h2 class="title">[Project 2 title]</h2>
+      <p class="desc">[Short sub, the problem you solved]</p>
+      <ul class="tags"><li>Mobile app</li><li>UX research</li><li>2026</li></ul>
+    </div>
+  </a></article>
+
+  <article class="project"><a href="#">
+    <div class="banner half B">
+      <span class="arr">↗</span>
+      <div class="bt"><h3>[Project 3 name]</h3><p>One-line result, e.g. 92% task success.</p></div>
+      <div class="l panel pc1"><div class="lab">Weekly activity</div>
+        <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M0 34C15 30 20 12 35 18S55 36 68 20 90 4 100 8"/></svg></div>
+      <div class="l panel pc2"><div class="lab">Task success</div><div class="big">92%</div>
+        <div class="bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:90%"></i></div></div>
+      <div class="l panel pc3"><div class="tk"><b class="on">✓</b>Wireframes</div><div class="tk"><b class="on">✓</b>Usability test</div><div class="tk"><b>3</b>Handoff</div></div>
+    </div>
+    <div class="info">
+      <h2 class="title">[Project 3 title]</h2>
+      <p class="desc">[Short sub, the problem you solved]</p>
+      <ul class="tags"><li>Dashboard</li><li>Design system</li><li>2026</li></ul>
+    </div>
+  </a></article>
+  </div>
+
+</div></main>
+<footer style="border-top:0"><div class="frame" style="height:60px"></div></footer>
+<script>
+if(window.parent!==window){
+  var reportedEmbedHeight=0;
+  function reportEmbedHeight(){
+    var height=Math.ceil(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight));
+    if(height===reportedEmbedHeight)return;
+    reportedEmbedHeight=height;
+    window.parent.postMessage({type:'projects-embed-height',height:height},'*');
+  }
+  if('ResizeObserver' in window){
+    var embedResizeObserver=new ResizeObserver(reportEmbedHeight);
+    embedResizeObserver.observe(document.documentElement);
+    embedResizeObserver.observe(document.body);
+  }
+  window.addEventListener('load',reportEmbedHeight);
+  window.addEventListener('resize',reportEmbedHeight);
+  reportEmbedHeight();
+}
+document.querySelectorAll('.banner:not(.P)').forEach(function(b){
+  b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();
+    b.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);b.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2)});
+  b.addEventListener('pointerleave',function(){b.style.setProperty('--mx',0);b.style.setProperty('--my',0)});
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}})},{threshold:.4});
+document.querySelectorAll('.banner').forEach(function(b){io.observe(b)});
+var themeButton=document.getElementById('theme-toggle');
+function syncThemeButton(){
+  themeButton.setAttribute('aria-label',document.body.classList.contains('dark')?'Switch to light theme':'Switch to dark theme');
+}
+syncThemeButton();
+themeButton.addEventListener('click',function(){
+  document.body.classList.toggle('dark');
+  syncThemeButton();
+});
+</script>
+</body></html>

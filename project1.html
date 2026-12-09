@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#77736f">
+  <title>Pawpon — Project Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+  <script>if(new URLSearchParams(location.search).has('modal'))document.documentElement.classList.add('is-modal')</script>
+  <style>
+    :root { --paper:#fffaf4; --panel:#ece8e4; --ink:#171513; --muted:#8e8983; --line:#c9c4be; --blue:#1768df; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; padding:min(3vw,36px); background:#77736f; color:var(--ink); font-family:Inter,Arial,sans-serif; }
+
+    /* The whole gallery always fits the window: header + viewer + thumbs, no scrolling */
+    .sheet { width:min(1320px,100%); margin:0 auto; background:var(--paper); box-shadow:0 18px 60px #0003; }
+    .gallery { height:min(calc(100vh - 72px),900px); padding:14px 18px 16px; display:flex; flex-direction:column; gap:12px; }
+
+    .gallery__header { flex:none; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .eyebrow { margin:0 0 2px; color:#77736f; font:500 11px/1.3 Inter,Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font:36px/1.05 'DM Serif Display',Georgia,serif; }
+    .gallery__actions { display:flex; align-items:center; gap:10px; }
+    .visit-live { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); text-decoration:none; font:600 11px/1 Inter,Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; transition:.2s; }
+    .visit-live svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8; }
+    .visit-live:hover { background:var(--paper); color:var(--ink); }
+    .close { display:grid; place-items:center; width:35px; height:35px; border:1px solid #aaa39b; color:var(--ink); background:transparent; text-decoration:none; font:28px/1 Georgia,serif; transition:.2s; }
+    .close:hover { background:var(--ink); color:#fff; }
+
+    .viewer { flex:1; min-height:0; border:1px solid var(--line); background:var(--panel); display:flex; flex-direction:column; }
+    .viewer__bar { flex:none; height:42px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; padding:0 16px; border-bottom:1px solid var(--line); }
+    .window-dots { display:flex; gap:7px; }
+    .window-dots span { width:8px; height:8px; border:1px solid #aaa39b; border-radius:50%; }
+    .site-link { justify-self:center; display:inline-flex; align-items:center; gap:8px; max-width:100%; padding:4px 12px; border:1px solid #aaa39b; background:var(--paper); color:var(--ink); text-decoration:none; font:500 13px Inter,Arial,sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .site-link iconify-icon { width:15px; height:15px; flex:none; }
+    .site-link:hover { border-color:var(--blue); color:var(--blue); }
+    .counter { justify-self:end; font:600 13px Inter,Arial,sans-serif; font-variant-numeric:tabular-nums; }
+
+    /* Stage: image is scaled to FIT (never cropped) and pinned to the top */
+    .stage { position:relative; flex:1; min-height:0; display:flex; align-items:flex-start; justify-content:center; padding:10px 68px 10px; overflow:hidden; }
+    .stage__banner { display:block; width:100%; max-width:1132px; max-height:100%; height:auto; aspect-ratio:1132/557; border:0; background:#fff8f1; align-self:center; }
+    .stage__image { display:none; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; background:#fff; box-shadow:0 4px 20px #0002; }
+    .arrow { position:absolute; z-index:2; top:50%; transform:translateY(-50%); width:44px; height:52px; border:1px solid #aaa39b; background:var(--paper); color:var(--ink); font:600 18px/1 Inter,Arial,sans-serif; cursor:pointer; transition:.2s; }
+    .arrow:hover:not(:disabled) { background:var(--ink); color:#fff; }
+    .arrow:disabled { opacity:.35; cursor:not-allowed; }
+    .arrow--prev { left:12px; } .arrow--next { right:12px; }
+
+    .thumbs { flex:none; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
+    .thumb { aspect-ratio:2/1; padding:0; border:1px solid var(--line); background:#dedbd8; cursor:pointer; overflow:hidden; opacity:.7; transition:.2s; }
+    .thumb:hover { opacity:1; }
+    .thumb img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+    .thumb.is-active { opacity:1; border:2px solid var(--blue); }
+    .thumb__empty { display:grid; place-items:center; width:100%; height:100%; color:#6f6a64; font:500 12px Inter,Arial,sans-serif; }
+    .thumb:focus-visible,.arrow:focus-visible,.close:focus-visible,.site-link:focus-visible,.visit-live:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+
+
+    /* Ghost button in header */
+    .jump { display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 14px; border:1px solid #aaa39b; color:var(--ink); text-decoration:none; font:600 11px/1 Inter,Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; transition:.2s; }
+    .jump:hover { border-color:var(--ink); background:#fff; }
+
+    /* ===== Overview (below the gallery, scrolls with the modal) ===== */
+    .ov { display:grid; grid-template-columns:200px minmax(0,1fr); gap:0 48px; padding:56px 40px 96px; border-top:1px solid #d5d1cd; background:var(--paper); }
+    .ov__side { align-self:start; }
+    .ov__links { display:flex; flex-direction:column; gap:12px; margin:0; padding:0; list-style:none; }
+    .ov__links a { color:#6b7078; text-decoration:none; font-size:17px; transition:color .2s; }
+    .ov__links a:hover { color:var(--blue); text-decoration:underline; text-underline-offset:4px; }
+    .ov__links a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+    .ov__main { min-width:0; max-width:980px; }
+    .ov h2 { margin:0 0 26px; font:500 30px/1.25 Inter,sans-serif; letter-spacing:-.02em; color:var(--blue); }
+    .tag { display:inline-block; margin-bottom:20px; padding:8px 16px; background:#f3f3f4; border-radius:6px; font:500 12px/1 Inter,sans-serif; letter-spacing:.16em; color:#555; }
+    .ov p.lead { margin:0 0 28px; max-width:none; color:#6b7078; font-size:17px; line-height:1.75; }
+    .ov p.lead strong { color:var(--ink); font-weight:600; }
+    .card { border:1px solid #e4dfd9; border-radius:10px; background:var(--paper); }
+    .meta { display:grid; grid-template-columns:repeat(4,1fr); margin-bottom:20px; }
+    .meta > div { padding:22px; border-left:1px solid #ececee; }
+    .meta > div:first-child { border-left:0; }
+    .meta b { display:block; margin-bottom:8px; font:600 17px/1.3 Inter,sans-serif; color:var(--blue); }
+    .meta span { display:block; color:#6b7078; font-size:16px; line-height:1.5; }
+    .tools { padding:22px 24px 26px; }
+    .tools__title { margin:0 0 18px; font:600 17px/1.3 Inter,sans-serif; color:var(--blue); }
+    .tools__list { display:flex; flex-wrap:wrap; gap:14px; padding-left:8px; }
+    .tool { width:70px; height:70px; display:grid; place-items:center; border:1px solid #ececee; border-radius:8px; background:#fff; box-shadow:0 1px 2px #0001; }
+    .tool.dark { background:#141414; border-color:#141414; color:#fff; }
+    .tool iconify-icon { width:56px; height:56px; font-size:56px; }
+
+
+    .ov__main > section { padding-bottom:72px; scroll-margin-top:24px; }
+    .ov__main > section:last-child { padding-bottom:0; }
+    .ov p.body { margin:0 0 16px; max-width:72ch; color:#6b7078; font-size:17px; line-height:1.75; }
+    .grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:28px; }
+    .card.info { padding:24px 30px 26px; }
+    .card.info h3 { margin:0 0 8px; font:600 19px/1.4 Inter,sans-serif; color:var(--ink); }
+    .card.info p { margin:0; color:#6b7078; font-size:17px; line-height:1.7; }
+
+    @media (max-width:900px) {
+      .ov { grid-template-columns:1fr; padding:36px 20px 72px; }
+      .ov__side { display:none; }
+      .meta { grid-template-columns:repeat(2,1fr); }
+      .meta > div:nth-child(3) { border-left:0; }
+      .meta > div:nth-child(n+3) { border-top:1px solid #ececee; }
+    }
+    @media (max-width:700px) { .grid2 { grid-template-columns:1fr; } }
+    @media (max-width:520px) { .meta { grid-template-columns:1fr; } .meta > div { border-left:0; border-top:1px solid #ececee; } .meta > div:first-child { border-top:0; } .ov h2 { font-size:24px; } .jump { display:none; } }
+
+    /* Modal (inside project page iframe) */
+    html.is-modal body { padding:0; display:block; background:transparent; }
+    html.is-modal .sheet { box-shadow:none; }
+    html.is-modal .gallery { height:100vh; padding:0 16px 14px; gap:10px; }
+    html.is-modal .gallery__header { margin:0 -16px; padding:14px 72px 14px 28px; border-bottom:1px solid #d5d1cd; }
+    html.is-modal h1 { font:600 28px/1.1 Inter,Arial,sans-serif; letter-spacing:-.03em; }
+    html.is-modal .close { display:none; }
+
+    @media (max-width:700px) {
+      body { padding:0; }
+      .gallery { padding:12px; height:100vh; }
+      h1 { font-size:28px; }
+      .visit-live { height:36px; padding:0 10px; font-size:10px; }
+      .viewer__bar { grid-template-columns:1fr auto; }
+      .window-dots { display:none; }
+      .site-link { justify-self:start; font-size:12px; }
+      .stage { padding:8px 8px 8px; }
+      .arrow { top:auto; bottom:10px; transform:none; width:40px; height:40px; background:#fffaf4ee; }
+      .arrow--prev { left:12px; } .arrow--next { right:12px; }
+      .thumbs { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+      html.is-modal .gallery { padding:0 10px 10px; }
+      html.is-modal .gallery__header { margin:0 -10px; padding:12px 60px 12px 16px; }
+      html.is-modal h1 { font-size:22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+  <section class="gallery" aria-label="Pawpon project image gallery">
+    <header class="gallery__header">
+      <div><p class="eyebrow">Website · Project gallery</p><h1>Pawpon</h1></div>
+      <div class="gallery__actions">
+        <a class="visit-live" href="https://pawpon.up.railway.app" target="_blank" rel="noopener noreferrer">
+          Visit live
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+       
+        <a class="close" href="project.html" aria-label="Close gallery">×</a>
+      </div>
+    </header>
+
+    <section class="viewer" aria-label="Project screenshots">
+      <div class="viewer__bar">
+        <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <a class="site-link" href="https://pawpon.up.railway.app" target="_blank" rel="noopener noreferrer" aria-label="Open Pawpon website in a new tab">
+          <iconify-icon icon="fontisto:world-o" aria-hidden="true"></iconify-icon>
+          pawpon.up.railway.app
+        </a>
+        <output class="counter" id="counter" aria-live="polite">01 / 07</output>
+      </div>
+      <div class="stage">
+        <button class="arrow arrow--prev" id="prev" type="button" aria-label="Previous image" disabled>&lt;</button>
+        <iframe class="stage__banner" id="bannerSlide" src="Pawpon%20banner.html?embed" title="Pawpon animated banner" tabindex="-1" aria-hidden="true"></iframe>
+        <img class="stage__image" id="mainImage" alt="Pawpon website screenshot">
+        <button class="arrow arrow--next" id="next" type="button" aria-label="Next image" disabled>&gt;</button>
+      </div>
+    </section>
+
+    <nav class="thumbs" id="thumbnails" aria-label="Choose a project slide"></nav>
+  </section>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section class="ov" id="details" aria-label="Project case study">
+    <aside class="ov__side">
+      <ul class="ov__links" aria-label="Project links">
+        <li><a href="https://pawpon.up.railway.app/auth/login" target="_blank" rel="noopener noreferrer">Live Site</a></li>
+        <li><a href="https://github.com/boxboxMN/PAWSsion-Pet-Adoption-and-Welfare-System" target="_blank" rel="noopener noreferrer">Source Code</a></li>
+      </ul>
+    </aside>
+
+    <div class="ov__main">
+      <section id="overview">
+      <h2>A web-based adoption and donation system for animal welfare organizations</h2>
+      <span class="tag">TL;DR</span>
+      <p class="lead">Pawpon is a capstone project that replaces the Google Forms, social media posts, paper forms and spreadsheets used by <strong>PAWSsion Benevolence Circle</strong> and <strong>PUP Sintang Pusa</strong> with one connected platform. It covers adoption applications, pet profiles, <strong>NLP-powered matchmaking</strong>, <strong>QR code donations</strong>, analytics and post-adoption “Kamustahan” check-ins. <strong>Tested with 132 respondents, with integration and security testing both scoring 1.00.</strong></p>
+
+      <div class="card meta">
+        <div><b>Organization</b><span>Camarines Sur Polytechnic Colleges</span></div>
+        <div><b>Role</b><span>Developer &amp; UI/UX Designer</span></div>
+        <div><b>Duration</b><span>Jan - Nov 2026</span></div>
+        <div><b>Team</b><span>5 Members</span></div>
+      </div>
+
+      <div class="card tools">
+        <p class="tools__title">Tools Used</p>
+        <div class="tools__list" id="tools"></div>
+      </div>
+      </section>
+
+      <!-- ================= CONTEXT ================= -->
+      <section id="context">
+        <h2>Context</h2>
+        <p class="body">Stray animals are everywhere in the Philippines: on the streets, in markets, even on school campuses. Rescue organizations take them in, treat them, find them homes and raise money, but they run on volunteers, tight budgets and overcrowded shelters.</p>
+        <p class="body">The two partner organizations in this study ran everything through social media, Google Forms, email, paper forms and spreadsheets. Records lived in different places, so nobody could see the full picture, and reporting depended on whoever had time to compile it.</p>
+        <div class="grid2">
+          <div class="card info"><h3>Who it’s for</h3><p>Adopters looking for a pet, donors who want to give with confidence, organization staff managing pets and requests, and admins overseeing the system.</p></div>
+          <div class="card info"><h3>What we were asked to solve</h3><p>Put adoption, donation, matching and follow-ups in one place, with reports the organizations can actually use to make decisions.</p></div>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+
+  <script>
+    const imageFiles = [
+      { src: 'images/pawpon/Landingpage.png', label: 'Landing page' },
+      { src: 'images/pawpon/login.png', label: 'Login' },
+      { src: 'images/pawpon/adoption hub.png', label: 'Adoption hub' },
+      { src: 'images/pawpon/matchmaker.png', label: 'Matchmaker' },
+      { src: 'images/pawpon/donation.png', label: 'Donation' },
+      { src: 'images/pawpon/kamustahan.png', label: 'Kamustahan' }
+    ];
+
+
+    // ===== Tools Used: edit this list. Find icons at https://icon-sets.iconify.design =====
+    // icon = Iconify name ("set:icon"). Add dark:true for icons that need a dark tile.
+    const tools = [
+      { name: 'Figma',        icon: 'akar-icons:figma-fill' },
+      { name: 'Express.js',   icon: 'simple-icons:express' },
+      { name: 'MySQL',        icon: 'simple-icons:mysql' },
+      { name: 'Python',       icon: 'ant-design:python-outlined' },
+      { name: 'FastAPI',      icon: 'devicon-plain:fastapi' },
+      { name: 'Hugging Face', icon: 'ant-design:hugging-face-filled' },
+      { name: 'Railway',      icon: 'bxl:railway' }
+    ];
+    document.getElementById('tools').innerHTML = tools.map(t =>
+      `<div class="tool${t.dark ? ' dark' : ''}" title="${t.name}"><iconify-icon icon="${t.icon}" aria-label="${t.name}"></iconify-icon></div>`
+    ).join('');
+
+    const counter = document.getElementById('counter');
+    const mainImage = document.getElementById('mainImage');
+    const bannerSlide = document.getElementById('bannerSlide');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const thumbnails = document.getElementById('thumbnails');
+    let slides = [{ type: 'banner', label: 'Pawpon banner' }];
+    let thumbButtons = [];
+    let activeIndex = 0;
+
+    Promise.all(imageFiles.map(file => new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve(file);
+      image.onerror = () => { console.error(`Unable to load Pawpon project image: ${file.src}`); resolve(null); };
+      image.src = file.src;
+    }))).then(results => {
+      slides.push(...results.filter(Boolean).map(file => ({
+        type: 'image', src: file.src, label: file.label, alt: `Pawpon ${file.label} screenshot`
+      })));
+
+      slides.forEach((slide, index) => {
+        const button = document.createElement('button');
+        button.className = 'thumb';
+        button.type = 'button';
+        button.setAttribute('aria-label', `Show ${slide.label}`);
+        if (slide.type === 'image') {
+          const image = document.createElement('img');
+          image.src = slide.src; image.alt = '';
+          button.append(image);
+        } else {
+          const label = document.createElement('span');
+          label.className = 'thumb__empty';
+          label.textContent = 'Banner';
+          button.append(label);
+        }
+        button.addEventListener('click', () => showSlide(index));
+        thumbnails.append(button);
+        thumbButtons.push(button);
+      });
+      showSlide(0);
+    });
+
+    function showSlide(index) {
+      activeIndex = (index + slides.length) % slides.length;
+      const slide = slides[activeIndex];
+      const isBanner = slide.type === 'banner';
+      bannerSlide.style.display = isBanner ? 'block' : 'none';
+      mainImage.style.display = isBanner ? 'none' : 'block';
+      if (!isBanner) { mainImage.src = slide.src; mainImage.alt = slide.alt; }
+      counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      prev.disabled = slides.length < 2;
+      next.disabled = slides.length < 2;
+      thumbButtons.forEach((b, i) => b.classList.toggle('is-active', i === activeIndex));
+    }
+
+    prev.addEventListener('click', () => showSlide(activeIndex - 1));
+    next.addEventListener('click', () => showSlide(activeIndex + 1));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') showSlide(activeIndex - 1);
+      if (event.key === 'ArrowRight') showSlide(activeIndex + 1);
+      if (event.key === 'Escape') {
+        if (document.documentElement.classList.contains('is-modal')) {
+          window.parent.postMessage('close-project-modal', window.location.origin);
+        } else {
+          window.location.href = 'project.html';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

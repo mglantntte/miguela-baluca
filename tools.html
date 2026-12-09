@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools I use</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap" rel="stylesheet">
+<!-- Iconify web component: pulls icons from Iconify by name -->
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.3.0/dist/iconify-icon.min.js"></script>
+<style>
+:root{--bg:#FFF8F1;--ink:#000;--ink-80:rgba(0,0,0,.8);--ink-37:rgba(0,0,0,.37);--rail:rgba(0,0,0,.25);--dot:rgba(0,0,0,.14);--tile:#fff;--note:#e6e9ff;--note-ink:#3b4fd8;--gap:22px}
+body.dark{--bg:#151515;--ink:#fff8f1;--ink-80:rgba(255,248,241,.8);--ink-37:rgba(255,248,241,.5);--rail:rgba(255,248,241,.3);--dot:rgba(255,248,241,.14);--note:#2a2f5c;--note-ink:#a9b4ff}
+*,*::before,*::after{box-sizing:border-box}
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar{display:none}
+body{position:relative;margin:0;background:var(--bg);color:var(--ink);font:300 16px Inter,system-ui,sans-serif;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;transition:background .3s,color .3s}
+body::before,body::after{content:"";position:absolute;top:0;bottom:0;z-index:0;width:1px;background:var(--rail);pointer-events:none}
+body::before{left:calc(50% - 477.5px)}
+body::after{right:calc(50% - 477.5px)}
+
+/* ---- TOOLS SECTION (copy from here) ---- */
+.tools{position:relative;z-index:1;min-width:0;padding:40px 0}
+.tools__head{max-width:955px;margin:0 auto 4px;padding:0 22px;display:flex;justify-content:space-between;align-items:baseline}
+.tools__head h2{margin:0;font-size:30px;font-weight:700}
+.tools__head span{font-size:13px;color:var(--ink-80)}
+
+.marquee{
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  padding:78px 0 34px;               /* top space holds the tooltip */
+  background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.track{display:flex;width:max-content;animation:scroll 40s linear infinite}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+.tile{
+  --r:-4deg;--y:0px;
+  position:relative;flex:none;width:92px;height:92px;margin-right:var(--gap);
+  display:grid;place-items:center;background:var(--tile);border-radius:18px;
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 24px -12px rgba(40,30,20,.35);
+  transform:translateY(var(--y)) rotate(var(--r));
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;
+  outline:none;cursor:default;
+  animation:bob var(--bd,3.4s) ease-in-out var(--dl,0s) infinite;
+}
+/* up-and-down floating: each tile has its own height, speed and delay */
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 var(--ba,-12px)}}
+.tile:nth-child(5n+1){--bd:3.2s;--dl:-.2s;--ba:-12px}
+.tile:nth-child(5n+2){--bd:4s;--dl:-1.4s;--ba:-16px}
+.tile:nth-child(5n+3){--bd:3.6s;--dl:-2.3s;--ba:-9px}
+.tile:nth-child(5n+4){--bd:4.4s;--dl:-.9s;--ba:-14px}
+.tile:nth-child(5n){--bd:3s;--dl:-1.9s;--ba:-11px}
+.tile:hover,.tile:focus-visible{animation-play-state:paused}
+.tile:nth-child(4n+1){--r:-5deg;--y:6px}
+.tile:nth-child(4n+2){--r:4deg;--y:-8px}
+.tile:nth-child(4n+3){--r:-2deg;--y:4px}
+.tile:nth-child(4n){--r:5deg;--y:-4px}
+.tile iconify-icon{font-size:44px;color:#111;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.tile .fb{position:absolute;font:500 28px Inter;color:#999;display:none}
+.tile.nofont .fb{display:block}
+
+/* name tooltip */
+.tile::after{
+  content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 14px);
+  background:var(--ink);color:var(--bg);font:500 12px/1 Inter;padding:8px 12px;border-radius:99px;white-space:nowrap;
+  opacity:0;transform:translate(-50%,8px) scale(.85);transform-origin:50% 100%;pointer-events:none;
+  transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.tile::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 8px);width:10px;height:10px;background:var(--ink);
+  transform:translate(-50%,8px) rotate(45deg) scale(.5);opacity:0;border-radius:2px;pointer-events:none;
+  transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.tile:hover,.tile:focus-visible{transform:translateY(-10px) rotate(0) scale(1.12);box-shadow:0 22px 30px -14px rgba(40,30,20,.45);z-index:5}
+.tile:hover iconify-icon,.tile:focus-visible iconify-icon{transform:scale(1.12) rotate(-6deg)}
+.tile:hover::after,.tile:focus-visible::after{opacity:1;transform:translate(-50%,0) scale(1)}
+.tile:hover::before,.tile:focus-visible::before{opacity:1;transform:translate(-50%,0) rotate(45deg) scale(1)}
+.tile:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+.note{--r:3deg;width:auto;padding:0 22px;background:var(--note);color:var(--note-ink);font:500 14px/1.35 Inter;text-align:center;box-shadow:none;border:1px solid color-mix(in srgb,var(--note-ink) 25%,transparent)}
+.note::after,.note::before{display:none}
+
+@media(prefers-reduced-motion:reduce){.track,.tile{animation:none}.marquee{overflow-x:auto}}
+@media(max-width:1000px){body::before,body::after{display:none}}
+/* ---- END TOOLS SECTION ---- */
+
+.tog{position:fixed;top:16px;right:16px;height:40px;padding:0 14px;border:1px solid var(--ink-37);border-radius:7px;background:var(--bg);color:var(--ink);font:300 14px Inter;cursor:pointer}
+</style>
+</head>
+<body>
+
+
+<section class="tools" aria-labelledby="tools-title">
+
+
+  <div class="marquee">
+    <div class="track" id="track">
+      <!-- data-name = text in the tooltip, data-icon = Iconify name (browse icons at icon-sets.iconify.design) -->
+      <div class="tile" tabindex="0" data-name="Figma" data-icon="logos:figma"></div>
+      <div class="tile" tabindex="0" data-name="Notion" data-icon="logos:notion-icon"></div>
+      <div class="tile" tabindex="0" data-name="Framer" data-icon="logos:framer"></div>
+      <div class="tile" tabindex="0" data-name="Illustrator" data-icon="logos:adobe-illustrator"></div>
+      <div class="tile" tabindex="0" data-name="Photoshop" data-icon="logos:adobe-photoshop"></div>
+      <div class="tile" tabindex="0" data-name="Canva" data-icon="logos:canva"></div>
+      <div class="tile" tabindex="0" data-name="Miro" data-icon="logos:miro-icon"></div>
+      <div class="tile" tabindex="0" data-name="Jira" data-icon="logos:jira"></div>
+      <div class="tile" tabindex="0" data-name="VS Code" data-icon="logos:visual-studio-code"></div>
+      <div class="tile" tabindex="0" data-name="HTML5" data-icon="logos:html-5"></div>
+      <div class="tile" tabindex="0" data-name="CSS3" data-icon="logos:css-3"></div>
+      <div class="tile" tabindex="0" data-name="JavaScript" data-icon="logos:javascript"></div>
+      <div class="tile" tabindex="0" data-name="GitHub" data-icon="simple-icons:github"></div>
+      <div class="tile note" tabindex="0">Always learning<br>something new!</div>
+    </div>
+  </div>
+</section>
+
+<script>
+if(window.parent!==window){
+  var reportedEmbedHeight=0;
+  function reportEmbedHeight(){
+    var height=Math.ceil(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight));
+    if(height===reportedEmbedHeight)return;
+    reportedEmbedHeight=height;
+    window.parent.postMessage({type:'projects-embed-height',height:height},'*');
+  }
+  if('ResizeObserver' in window){
+    var embedResizeObserver=new ResizeObserver(reportEmbedHeight);
+    embedResizeObserver.observe(document.documentElement);
+    embedResizeObserver.observe(document.body);
+  }
+  window.addEventListener('load',reportEmbedHeight);
+  window.addEventListener('resize',reportEmbedHeight);
+  reportEmbedHeight();
+}
+(function(){
+  var track=document.getElementById('track');
+
+  /* build each tile: Iconify icon + letter fallback */
+  track.querySelectorAll('.tile[data-icon]').forEach(function(t){
+    var ic=document.createElement('iconify-icon');
+    ic.setAttribute('icon',t.dataset.icon);ic.setAttribute('aria-hidden','true');
+    var fb=document.createElement('span');fb.className='fb';fb.textContent=t.dataset.name.charAt(0);
+    t.appendChild(fb);t.appendChild(ic);
+    t.setAttribute('role','img');t.setAttribute('aria-label',t.dataset.name);
+  });
+
+  /* if an icon didn't load after a few seconds, show the first letter instead */
+  setTimeout(function(){
+    track.querySelectorAll('.tile[data-icon]').forEach(function(t){
+      var ic=t.querySelector('iconify-icon');
+      if(!ic||!ic.shadowRoot||!ic.shadowRoot.querySelector('svg'))t.classList.add('nofont');
+    });
+  },4000);
+
+  /* duplicate the set once for a seamless infinite loop */
+  Array.prototype.slice.call(track.children).forEach(function(c){
+    var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.removeAttribute('tabindex');track.appendChild(k);
+  });
+
+  /* theme toggle (demo only; your site's own toggle will add body.dark) */
+  var t=document.getElementById('tog');
+  t.addEventListener('click',function(){var d=document.body.classList.toggle('dark');t.textContent=d?'Light mode':'Dark mode'});
+})();
+</script>
+</body>
+</html>
