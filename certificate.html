@@ -61,11 +61,13 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 dialog[open]{animation:dlg .35s cubic-bezier(.3,1.4,.5,1)}
 @keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.94)}}
 dialog .cert{border:1px solid var(--ink-37)}
+.cert.tall img{object-fit:cover;object-position:top center}
+dialog .cert.tall img{object-fit:contain;max-height:none;width:min(100%,480px)}
 dialog .cert.has-img{display:block;aspect-ratio:auto;container-type:normal;background:#fff;text-align:center}
 dialog .cert.has-img img{position:static;display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 150px);margin:0 auto;object-fit:contain}
 dialog .cm{display:block;padding:14px 4px 4px}.cm h4{margin:0;font-size:16px;font-weight:500}.cm p{margin:2px 0 0;font-size:13px;color:var(--ink-80)}
 dialog a.btn{display:inline-block;margin:10px 4px 2px;padding:9px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500;font-size:13px;text-decoration:none}
-.x{position:absolute;right:14px;top:14px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+.x{position:sticky;float:right;top:0;margin:0 0 -34px 0;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
 
 /* phones: simple 2-column grid, caption under each card */
 @media(max-width:700px){
@@ -104,15 +106,30 @@ dialog a.btn{display:inline-block;margin:10px 4px 2px;padding:9px 16px;border-ra
 
   var fan=document.getElementById('fan'),cap=document.getElementById('cap'),idle=cap.textContent;
   function certHTML(c){
-    return '<div class="cert'+(c.img?' has-img':'')+'" style="--pc:'+c.color+'">'+(c.img?'<img src="'+c.img+'" alt="'+c.title+' certificate" >':
+    return '<div class="cert'+(c.img?' has-img':'')+'" style="--pc:'+c.color+'">'+(c.img?'<img src="'+c.img+'" data-t="'+c.title.replace(/"/g,'&quot;')+'" alt="'+c.title+' certificate" >':
       '<div><small>CERTIFICATE</small><h3>'+c.title+'</h3><div class="ln"></div><div class="ln s"></div></div><span class="seal"></span>')+'</div>';
   }
   function metaHTML(c){return '<div class="cm"><h4>'+c.title+'</h4><p>'+c.issuer+' · '+c.date+'</p></div>'}
 
+  function wire(root){
+    root.querySelectorAll('.cert img').forEach(function(img){
+      var box=img.parentNode;
+      function ok(){if(img.naturalHeight>img.naturalWidth*1.1)box.classList.add('tall')}
+      function bad(){
+        var c=img.getAttribute('data-t');
+        box.classList.remove('has-img','tall');
+        box.innerHTML='<div><small>CERTIFICATE</small><h3>'+c+'</h3><div class="ln"></div><div class="ln s"></div></div><span class="seal"></span>';
+      }
+      img.addEventListener('load',ok);img.addEventListener('error',bad);
+      if(img.complete){img.naturalWidth?ok():bad()}
+    });
+  }
   var dlg=document.getElementById('dlg'),body=document.getElementById('dbody');
   function open(c){
     body.innerHTML=certHTML(c)+metaHTML(c)+(c.url?'<a class="btn" target="_blank" rel="noopener" href="'+c.url+'">View credential ↗</a>':'');
+    wire(body);
     dlg.showModal();
+    dlg.scrollTop=0;
   }
   function show(c){cap.classList.remove('idle');cap.innerHTML='<b>'+c.title+'</b><span>'+c.issuer+' · '+c.date+' · click to view</span>'}
   function reset(){cap.classList.add('idle');cap.textContent=idle}
@@ -124,6 +141,7 @@ dialog a.btn{display:inline-block;margin:10px 4px 2px;padding:9px 16px;border-ra
     b.addEventListener('pointerenter',function(){show(c)});b.addEventListener('focus',function(){show(c)});
     b.addEventListener('pointerleave',reset);b.addEventListener('blur',reset);
     b.addEventListener('click',function(){open(c)});
+    wire(b);
     fan.appendChild(b);
   });
 
