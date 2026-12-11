@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Miguela’s UI city footer</title>
+<meta name="claude:search" content="A portfolio footer showing a small city of interface components (toggle, checkboxes, bar chart, dropdown) with a mascot standing on a Hire me button. Click the pink guestbook in the scene to open a notebook where visitors pick a pen color and leave handwritten notes. Warm peach look, light and dark themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FEF7F0;--dots:#e8d9c9;--ink:#1a1a1a;--muted:#555;--card:#fff;--line:#cfc3b6;--faint:#e8d9c9;--peach:#F7C9A8;--tan:#E8D5C4;--accent:#D9622B;--foot:#F6EBDD;--ruler:#b9a791;--glow:.35;--blue:#0D99FF;--pink:#FF4D8D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1714;--dots:#2c2621;--ink:#f3e9dd;--muted:#b9a791;--card:#2a241f;--line:#4a4038;--faint:#3a322b;--tan:#6b5646;--accent:#E8794A;--foot:#221d19;--ruler:#6b5c4d;--glow:.12;color-scheme:dark}}
@@ -22,12 +23,12 @@ svg text{font-family:inherit}
 .card{fill:var(--card);stroke:var(--line)}.acc{fill:var(--accent)}.peach{fill:var(--peach)}.tan{fill:var(--tan)}.faint{fill:var(--faint)}.ink{fill:var(--ink)}.bgf{fill:var(--bg)}
 .ph{fill:none;stroke:var(--line);stroke-dasharray:4 3}
 .tk{fill:var(--ink)}.tm{fill:var(--muted)}.tw{fill:#fff}
-.tog,.cb,.hire{cursor:pointer;outline:none}
+.tog,.cb,.hire,.gbook{cursor:pointer;outline:none}
 .tog .knob{transition:transform .28s cubic-bezier(.3,1.4,.5,1)}
 .tog .track{transition:fill .2s}
 .tog.off .knob{transform:translateY(38px)}
 .tog.off .track{fill:var(--line)}
-.tog:focus-visible .track,.cb:focus-visible rect,.hire:focus-visible rect{stroke:var(--blue);stroke-width:2}
+.tog:focus-visible .track,.cb:focus-visible rect,.hire:focus-visible rect,.gbook:focus-visible .cover{stroke:var(--blue);stroke-width:2}
 .cb rect{fill:var(--card);stroke:var(--line);transition:fill .2s}
 .cb path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
 .cb.on rect{fill:var(--accent);stroke:var(--accent)}.cb.on path{opacity:1}
@@ -40,6 +41,10 @@ svg text{font-family:inherit}
 #mascot{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 #mascot.hop{transform:translateY(-14px)}
 #bubble{opacity:0;transition:opacity .2s;pointer-events:none}#bubble.show{opacity:1}
+.gbook .bk{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.gbook .cover{fill:#FF4D8D;stroke:#c92d6a;transition:fill .2s}
+.gbook:hover .cover,.gbook:focus-visible .cover{fill:#ff2f7c}
 footer{background:var(--foot);padding:1.5rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:955px;margin:0 auto}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--line)}
@@ -53,15 +58,40 @@ footer{background:var(--foot);padding:1.5rem 1.5rem calc(1.25rem + env(safe-area
 .soc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #top{font:inherit;font-weight:500;color:var(--accent);background:none;border:0;cursor:pointer;padding:.4rem .2rem}
 #top:hover{text-decoration:underline}#top:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media (max-width:560px){.hide-sm{display:none}.links{gap:.4rem 1.1rem}}
+/* guestbook */
+#gb{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(20,15,12,.75);backdrop-filter:blur(6px)}
+#gb.open{display:flex}
+.bookwrap{position:relative;width:min(900px,100%);background:#FF4D8D;padding:12px;border-radius:22px}
+#gb.open .bookwrap{animation:pop .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-6deg);opacity:0}}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#fbf4ee;border-radius:10px;height:min(58vh,420px);overflow:hidden;background-image:radial-gradient(#e6d9cc 1px,transparent 1px);background-size:18px 18px}
+.spread::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(120,90,60,.16),transparent);pointer-events:none}
+.pg{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;align-content:start;overflow:auto}
+.note{font-family:"Caveat",cursive;font-weight:700;font-size:21px;line-height:1.1;overflow-wrap:anywhere;padding:6px 0}
+.note small{display:block;font-family:"Inter",sans-serif;font-weight:400;font-size:11px;opacity:.75;margin-top:3px}
+.empty{grid-column:1/-1;color:#8a7a6a;font-family:"Caveat",cursive;font-size:22px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#1a1a1a;font-size:18px;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.nav:disabled{opacity:.35;cursor:default}
+#prev{left:-14px}#next{right:-14px}
+.pens{display:flex;gap:10px}
+.pen{width:28px;height:28px;border-radius:50%;border:3px solid #fff;cursor:pointer;padding:0;transition:transform .15s}
+.pen[aria-pressed="true"]{transform:scale(1.25);box-shadow:0 0 0 2px #1a1a1a}
+.compose{display:flex;gap:8px;width:min(800px,100%);background:#fff;border-radius:16px;padding:8px}
+.compose input{font:inherit;border:0;outline:none;background:none;color:#1a1a1a;padding:8px 10px}
+#gname{width:28%;border-right:1px solid #e5dcd2}#gmsg{flex:1}
+.compose button{border:0;border-radius:10px;background:#FF4D8D;color:#fff;font:inherit;font-weight:500;padding:0 16px;cursor:pointer}
+.compose button:hover{background:#ff2f7c}
+.hint{color:#e9ded3;font-size:13px;text-align:center}
+.close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#1a1a1a;font-size:18px;cursor:pointer}
+#gb button:focus-visible,#gb input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:640px){.hide-sm{display:none}.links{gap:.4rem 1.1rem}.spread{grid-template-columns:1fr;height:52vh;overflow:auto}.spread::after{display:none}.pg{grid-template-columns:1fr;overflow:visible}#prev{left:-6px}#next{right:-6px}#gname{width:34%}.hint{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-
 <div class="scene">
-<svg id="scene" viewBox="0 0 680 404" role="img" aria-label="A small city built from interface components with a mascot with two eyes standing on a Hire me button">
+<svg id="scene" viewBox="0 0 680 404" role="img" aria-label="A small city built from interface components with a mascot with two eyes standing on a Hire me button, and a pink guestbook you can open">
 <defs>
 <pattern id="dp" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="dots"/></pattern>
 <pattern id="rp" width="10" height="12" patternUnits="userSpaceOnUse"><line x1=".5" y1="0" x2=".5" y2="4" class="ruler"/></pattern>
@@ -90,6 +120,17 @@ footer{background:var(--foot);padding:1.5rem 1.5rem calc(1.25rem + env(safe-area
 
 <rect x="188" y="318" width="84" height="74" rx="10" class="card"/>
 <rect x="196" y="326" width="68" height="28" rx="6" class="peach"/><rect x="196" y="362" width="52" height="5" rx="2.5" class="ink"/><rect x="196" y="374" width="36" height="5" rx="2.5" class="faint"/>
+
+<g class="gbook" id="gbook" role="button" tabindex="0" aria-label="Open the guestbook">
+<g class="bk">
+<rect class="cover" x="198" y="264" width="64" height="50" rx="5"/>
+<rect x="198" y="264" width="9" height="50" rx="3" fill="#c92d6a"/>
+<rect x="266" y="268" width="4" height="42" rx="1.5" fill="#fff" stroke="#cfc3b6"/>
+<text x="234" y="286" text-anchor="middle" font-size="11" class="tw">Guest</text>
+<text x="234" y="300" text-anchor="middle" font-size="11" class="tw">book</text>
+</g>
+<text x="234" y="250" text-anchor="middle" font-size="11" class="tm">sign me ↓</text>
+</g>
 
 <g class="hide-sm"><path d="M272 372H296M272 368v8M296 368v8" stroke="#FF4D8D" stroke-width="1.5" fill="none"/>
 <rect x="274" y="346" width="20" height="14" rx="3" fill="#FF4D8D"/><text x="284" y="357" text-anchor="middle" font-size="11" class="tw">24</text></g>
@@ -140,6 +181,18 @@ footer{background:var(--foot);padding:1.5rem 1.5rem calc(1.25rem + env(safe-area
 </div>
 </footer>
 
+<div id="gb" role="dialog" aria-modal="true" aria-label="Guestbook" aria-hidden="true">
+<button class="close" id="gclose" type="button" aria-label="Close guestbook">✕</button>
+<div class="bookwrap">
+<button class="nav" id="prev" type="button" aria-label="Previous page">‹</button>
+<div class="spread" id="spread"><div class="pg" id="pl"></div><div class="pg" id="pr"></div></div>
+<button class="nav" id="next" type="button" aria-label="Next page">›</button>
+</div>
+<div class="pens" id="pens" role="group" aria-label="Pen color"></div>
+<form class="compose" id="form" onsubmit="return false"><input id="gname" maxlength="20" placeholder="Your name" aria-label="Your name"><input id="gmsg" maxlength="120" placeholder="Write your message …" aria-label="Your message" autocomplete="off"><button id="gsend" type="button">Send</button></form>
+<div class="hint">Turn pages with ← → keys, press Esc to close</div>
+</div>
+
 <script>
 if(window.parent!==window){
 var reportedEmbedHeight=0;
@@ -178,6 +231,59 @@ t1=setTimeout(function(){mascot.classList.remove('hop');},260);
 t2=setTimeout(function(){bubble.classList.remove('show');},2000);
 });
 document.getElementById('top').addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+
+/* guestbook */
+var KEY='miguela-guestbook-v1',PER=4,COLORS=['#1a1a1a','#FF2E93','#FF6A00','#3BA10F','#00A5B5','#0B57E0','#7A1FD1'];
+var seed=[
+{t:'So proud of you!',n:'Anonymous',d:'12/10/2026',c:COLORS[1]},
+{t:'Love the little mascot!',n:'Anonymous',d:'12/09/2026',c:COLORS[4]},
+{t:'Cool website!!',n:'Anonymous',d:'12/08/2026',c:COLORS[5]}];
+var notes=seed.slice();
+try{var raw=localStorage.getItem(KEY);if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr))notes=arr;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(notes));}catch(e){}}
+var gb=document.getElementById('gb'),pl=document.getElementById('pl'),pr=document.getElementById('pr'),prev=document.getElementById('prev'),next=document.getElementById('next');
+var gname=document.getElementById('gname'),gmsg=document.getElementById('gmsg'),opener=document.getElementById('gbook'),pens=document.getElementById('pens');
+var spread=0,color=COLORS[1];
+function fill(pg,list){
+pg.textContent='';
+if(!list.length&&pg===pl){var e=document.createElement('div');e.className='empty';e.textContent='Be the first to sign!';pg.appendChild(e);}
+list.forEach(function(n){var d=document.createElement('div');d.className='note';d.style.color=n.c;
+d.appendChild(document.createTextNode(n.t));var s=document.createElement('small');s.textContent=n.n+' · '+n.d;d.appendChild(s);pg.appendChild(d);});
+}
+function render(){
+var pages=Math.max(1,Math.ceil(notes.length/(PER*2)));
+spread=Math.min(Math.max(spread,0),pages-1);
+var a=spread*PER*2;
+fill(pl,notes.slice(a,a+PER));fill(pr,notes.slice(a+PER,a+PER*2));
+prev.disabled=spread===0;next.disabled=spread>=pages-1;
+}
+COLORS.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='pen';b.style.background=c;b.setAttribute('aria-label','Pen color '+(i+1));b.setAttribute('aria-pressed',String(c===color));
+b.addEventListener('click',function(){color=c;pens.querySelectorAll('.pen').forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');});
+pens.appendChild(b);});
+function openGb(){gb.classList.add('open');gb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';spread=0;render();setTimeout(function(){gmsg.focus();},60);}
+function closeGb(){gb.classList.remove('open');gb.setAttribute('aria-hidden','true');document.body.style.overflow='';opener.focus();}
+function send(){
+var t=gmsg.value.trim();if(!t)return;
+var dt=new Date(),p=function(x){return String(x).padStart(2,'0');};
+notes.unshift({t:t,n:gname.value.trim()||'Anonymous',d:p(dt.getMonth()+1)+'/'+p(dt.getDate())+'/'+dt.getFullYear(),c:color});
+gmsg.value='';spread=0;save();render();
+}
+press(opener,openGb);
+document.getElementById('gclose').addEventListener('click',closeGb);
+gb.addEventListener('click',function(e){if(e.target===gb)closeGb();});
+prev.addEventListener('click',function(){spread--;render();});
+next.addEventListener('click',function(){spread++;render();});
+document.getElementById('gsend').addEventListener('click',send);
+gmsg.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send();}});
+addEventListener('keydown',function(e){
+if(!gb.classList.contains('open'))return;
+if(e.key==='Escape')closeGb();
+var typing=document.activeElement===gmsg||document.activeElement===gname;
+if(!typing&&e.key==='ArrowLeft'){spread--;render();}
+if(!typing&&e.key==='ArrowRight'){spread++;render();}
+});
+render();
+
 if(reduce)return;
 var bars=document.querySelectorAll('.bar');
 setInterval(function(){bars.forEach(function(b){b.style.transform='scaleY('+(0.45+Math.random()*0.7).toFixed(2)+')';});},1800);
