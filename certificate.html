@@ -15,7 +15,7 @@ background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-
 .tog{position:fixed;top:16px;right:16px;z-index:30;height:40px;padding:0 14px;border:1px solid var(--ink-37);border-radius:7px;background:var(--bg);color:var(--ink);font:300 14px Inter;cursor:pointer}
 
 /* ---- CERTIFICATIONS (copy from here) ---- */
-.certs{max-width:955px;width:100%;margin:0 auto;padding:32px 22px}
+.certs{max-width:1200px;width:100%;margin:0 auto;padding:32px 22px}
 .certs__head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:6px}
 .certs__head h2{margin:0;font-size:18px;font-weight:500}
 .hint{font:500 20px Caveat,cursive;color:var(--accent);transform:rotate(-2deg)}
@@ -57,7 +57,7 @@ background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-
 
 /* popup */
 dialog{border:1px solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);padding:14px;width:min(760px,92vw);max-height:96vh;overflow:auto;margin:auto}
-dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+dialog::backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
 dialog[open]{animation:dlg .35s cubic-bezier(.3,1.4,.5,1)}
 @keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.94)}}
 dialog .cert{border:1px solid var(--ink-37)}
