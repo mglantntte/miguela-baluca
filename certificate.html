@@ -57,7 +57,7 @@ background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-
 
 /* popup */
 dialog{border:1px solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);padding:14px;width:min(760px,92vw);max-height:96vh;overflow:auto;margin:auto}
-dialog::backdrop{position:fixed;inset:0;background:transparent;backdrop-filter:none}
+dialog::backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
 dialog[open]{animation:dlg .35s cubic-bezier(.3,1.4,.5,1)}
 @keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.94)}}
 dialog .cert{border:1px solid var(--ink-37)}
@@ -97,11 +97,11 @@ dialog a.btn{display:inline-block;margin:10px 4px 2px;padding:9px 16px;border-ra
      img: file path of your certificate image (e.g. "img/cert1.jpg"), or "" for the drawn placeholder
      url: link to the credential / verification page, or "" for none  (up to 5 fit nicely) */
   var CERTS=[
-    {title:'Web Designing Basics',issuer:'Simplilearn SkillUp',date:'Dec 2026',color:'#3b4fd8',img:'images/certificate/',url:''},
-    {title:'Explore Emerging Tech',issuer:'IBM SkillsBuild',date:'Dec 2026',color:'#3b4fd8',img:'images/certificate/',url:''},
-        {title:'2026 Webinar Series on Research: Research Foundation from Idea Generation to Framework Development',issuer:'CSPC Research and Development Services Office',date:'Nov 2026',color:'#3b4fd8',img:'images/certificate/',url:''},
-    {title:'Cyber Hygiene Training',issuer:'APAC Cybersecurity Fund',date:'Dec 2025',color:'#3b4fd8',img:'images/certificate/',url:'https://drive.google.com/file/d/1r8jHZnYvTLygy6MNkKPX-rlC6BGPmmAU/view?usp=sharing'},
-    {title:'13th Bicol Youth Congress in Information Technology (BYCIT)',issuer:'CSPC Chapter, Camarines Sur Polytechnic Colleges',date:'April 2025',color:'#2f9e6b',img:'images/certificate/',url:''},
+    {title:'Web Designing Basics',issuer:'Simplilearn SkillUp',date:'Dec 2026',color:'#3b4fd8',img:'images/certificate/4.png',url:''},
+    {title:'Explore Emerging Tech',issuer:'IBM SkillsBuild',date:'Dec 2026',color:'#3b4fd8',img:'images/certificate/5.png',url:''},
+        {title:'2026 Webinar Series on Research: Research Foundation from Idea Generation to Framework Development',issuer:'CSPC Research and Development Services Office',date:'Nov 2026',color:'#3b4fd8',img:'images/certificate/1.png',url:''},
+    {title:'Cyber Hygiene Training',issuer:'APAC Cybersecurity Fund',date:'Dec 2025',color:'#3b4fd8',img:'images/certificate/6.png',url:'https://drive.google.com/file/d/1r8jHZnYvTLygy6MNkKPX-rlC6BGPmmAU/view?usp=sharing'},
+    {title:'13th Bicol Youth Congress in Information Technology (BYCIT)',issuer:'CSPC Chapter, Camarines Sur Polytechnic Colleges',date:'April 2025',color:'#2f9e6b',img:'images/certificate/3.png',url:''},
   ];
 
   var fan=document.getElementById('fan'),cap=document.getElementById('cap'),idle=cap.textContent;
