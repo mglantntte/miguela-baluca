@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GitHub activity</title>
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed')</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFF8F1;--ink:#000;--ink-80:rgba(0,0,0,.8);--ink-37:rgba(0,0,0,.37);--line:rgba(0,0,0,.12);
@@ -14,12 +15,13 @@ body.dark{--bg:#151515;--ink:#fff8f1;--ink-80:rgba(255,248,241,.8);--ink-37:rgba
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px Inter,system-ui,sans-serif;min-height:100vh;display:grid;align-content:center;transition:background .3s,color .3s}
 
 /* ---- GITHUB GRAPH (copy from here) ---- */
-.gh{max-width:955px;margin:0 auto;padding:40px 22px;width:100%}
+.gh{max-width:955px;margin:0 auto;padding:40px 22px;width:100%;transform:translateY(-32px)}
 .gh__title{margin:0 0 18px;font-size:18px;font-weight:500}
 .gh__body{display:flex;gap:10px}
 .gh__days{display:grid;grid-template-rows:repeat(7,var(--s));gap:var(--g);margin-top:calc(22px + var(--g));font-size:12px;color:var(--ink-37);flex:none;width:30px}
 .gh__days span{line-height:var(--s)}
-.gh__scroll{overflow-x:auto;flex:1;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--ink-37) transparent}
+.gh__scroll{overflow-x:auto;flex:1;padding-bottom:12px;scrollbar-width:none}
+.gh__scroll::-webkit-scrollbar{display:none}
 .gh__grid{display:grid;grid-auto-flow:column;grid-template-rows:22px repeat(7,var(--s));grid-auto-columns:var(--s);gap:var(--g);width:max-content}
 .m{grid-row:1;font-size:12px;color:var(--ink-37);white-space:nowrap;line-height:16px;align-self:start}
 .c{width:var(--s);height:var(--s);border-radius:5px;background:var(--l0);border:1px solid var(--l0b);transition:transform .15s,box-shadow .15s}
@@ -41,6 +43,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 16px Inter,system-u
 .legend i[data-l]{border-color:transparent}
 .gh__err{font-size:13px;color:var(--ink-80);margin:10px 0 0;display:none}
 .tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font:500 12px/1 Inter;padding:8px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-100%) translateY(-8px);transition:opacity .15s}
+html.embed .gh__title{display:none}
 .tip.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.c:not(.e){animation:none}}
 /* ---- END GITHUB GRAPH ---- */

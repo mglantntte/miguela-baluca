@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About · Miguela</title>
+<title>Miguela Antonette | Portfolio</title>
+ <meta name="description" content="Explore the portfolio of Miguela Antonette Baluca, an Information Technology student specializing in UI/UX design, web design, and front-end development.">
+    <meta name="author" content="Miguela Antonette Baluca">
+    <meta name="keywords" content="Miguela Antonette Baluca, Miguela Baluca, UI/UX Designer, Front-End Developer, Web Designer, Portfolio">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://miguela-baluca.vercel.app/">
+    <link rel="icon" type="image/png" href="formal pic.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff7f0;--dot:#e9ddd2;--grid:#e4def5;--ink:#111;--mute:#7a726b;--line:#e2d9d0;--card:#fffdfb;--accent:#3b4fd8;--accent-soft:color-mix(in srgb,var(--accent) 16%,var(--card));--tape:#f3d9a4;--shadow:rgba(60,40,20,.14);
@@ -40,7 +46,7 @@ background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-
 .nav__tools .sound-icon{width:26px;height:26px}
 @keyframes navRiseIn{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-main{max-width:1060px;margin:0 auto;padding:100px 24px 90px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+main{max-width:1060px;margin:0 auto;padding:100px 24px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .last-section{grid-column:1/-1;width:100%;min-width:0}
 .last-embed-wrap{width:100%}
 .last-embed{display:block;width:100%;height:600px;border:0}
@@ -122,7 +128,7 @@ animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards,bob 4.5s ease-in-out infin
     <li><a href="index.html">Home</a></li>
     <li><a href="index.html#projects">Projects</a></li>
     <li><a href="about.html" aria-current="page">About</a></li>
-    <a href="https://drive.google.com/file/d/1_58W4rkRUg_W-xIBzOtFDUqKuW6WyDU_/view?usp=sharing"
+    <a href="https://drive.google.com/file/d/1xcIavnbh3R3qMVvnURwV0YPEOtsV8rhx/view?usp=sharing"
                    target="_blank" rel="noopener noreferrer">Resume</a>
   </ul>
   <div class="nav__tools">
@@ -150,7 +156,7 @@ animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards,bob 4.5s ease-in-out infin
 </nav>
 
 <main>
-  <section class="intro">
+  <section class="intro" id="about">
     <span class="hand">hi, ako si Miguela!</span>
     <h1>I design things that feel easy to use.</h1>
     <p>I'm a BSIT student at Camarines Sur Polytechnic Colleges, focused on UI/UX design. I like turning messy ideas into <strong>clear flows and clean screens</strong>, and I care a lot about the small details people don't notice until they're missing.</p>
@@ -189,7 +195,7 @@ animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards,bob 4.5s ease-in-out infin
     <button class="reset" id="reset">put it back</button>
   </section>
 
-  <section class="last-section" aria-label="certificate">
+  <section class="last-section" id="certification" aria-label="certificate">
         <div class="last-embed-wrap">
           <iframe
             class="last-embed"
@@ -199,10 +205,45 @@ animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards,bob 4.5s ease-in-out infin
           ></iframe>
         </div>
       </section>
+
+       <section class="last-section" id="education" aria-label="education">
+        <div class="last-embed-wrap">
+          <iframe
+            class="last-embed"
+            src="education.html"
+            title="education"
+            loading="lazy"
+            scrolling="no"
+          ></iframe>
+        </div>
+      </section>
+
 </main>
 
+<section class="last-section" aria-label="Portfolio footer">
+  <div class="last-embed-wrap">
+    <iframe
+      class="last-embed"
+      src="last.html?embed"
+      title="Miguela’s UI city footer"
+      loading="lazy"
+      scrolling="no"
+    ></iframe>
+  </div>
+</section>
 
 <script>
+var autoHeightFrames=Array.from(document.querySelectorAll(
+  '.last-embed[src="education.html"], .last-embed[src="last.html?embed"]'
+));
+window.addEventListener('message',function(event){
+  var data=event.data;
+  var frame=autoHeightFrames.find(function(candidate){return candidate.contentWindow===event.source});
+  if(!frame||!data||data.type!=='projects-embed-height'||typeof data.height!=='number'||
+     !Number.isFinite(data.height)||data.height<1||data.height>20000)return;
+  frame.style.height=Math.ceil(data.height)+'px';
+});
+
 (function(){
   var board=document.getElementById('board'),z=20,root=document.documentElement;
   var items=board.querySelectorAll('.obj,.tag');

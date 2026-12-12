@@ -52,11 +52,11 @@ footer{background:var(--foot);padding:1.5rem 1.5rem calc(1.25rem + env(safe-area
 .links a:hover,.links a:focus-visible{color:var(--ink);border-color:var(--accent);outline:none}
 .links a[aria-current]{color:var(--ink);font-weight:500}
 .row{display:flex;justify-content:space-between;align-items:center;padding-top:1.1rem;gap:1rem}
-.soc{display:flex;gap:.6rem}
+.soc{display:flex;gap:.6rem;margin-left:8px}
 .soc a{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:color .15s,border-color .15s,transform .15s}
 .soc a:hover,.soc a:focus-visible{color:var(--accent);border-color:var(--accent);transform:translateY(-2px);outline:none}
 .soc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#top{font:inherit;font-weight:500;color:var(--accent);background:none;border:0;cursor:pointer;padding:.4rem .2rem}
+#top{font:inherit;font-weight:500;color:var(--accent);background:none;border:0;cursor:pointer;padding:.4rem .2rem;text-decoration:none;margin-right:8px}
 #top:hover{text-decoration:underline}#top:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 /* guestbook */
 #gb{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(20,15,12,.75);backdrop-filter:blur(6px)}
@@ -168,15 +168,15 @@ footer{background:var(--foot);padding:1.5rem 1.5rem calc(1.25rem + env(safe-area
 <footer>
 <div class="wrap">
 <nav class="links" aria-label="Footer">
-<a href="#home" aria-current="page">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certification">Certification</a><a href="#resume">Resume</a>
+<a href="index.html#home" target="_top" aria-current="page">Home</a><a href="index.html#projects" target="_top">Projects</a><a href="about.html#about" target="_top">About</a><a href="about.html#education" target="_top">Education</a><a href="about.html#certification" target="_top">Certification</a><a href="https://drive.google.com/file/d/1xcIavnbh3R3qMVvnURwV0YPEOtsV8rhx/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
 </nav>
 <div class="row">
 <div class="soc">
-<a href="#github" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.300 1.400-4.300-2.500-6-3m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12.300 12.300 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/></svg></a>
-<a href="#linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/></svg></a>
-<a href="#email" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l9 6 9-6"/></svg></a>
+<a href="https://github.com/mglantntte" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.300 1.400-4.300-2.500-6-3m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12.300 12.300 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/></svg></a>
+<a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/></svg></a>
+<a href="mailto:miguelabaluca2004@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l9 6 9-6"/></svg></a>
 </div>
-<button id="top" type="button">Back to top ↑</button>
+<a id="top" href="index.html#home" target="_top">Back to top ↑</a>
 </div>
 </div>
 </footer>
@@ -230,8 +230,6 @@ mascot.classList.add('hop');bubble.classList.add('show');clearTimeout(t1);clearT
 t1=setTimeout(function(){mascot.classList.remove('hop');},260);
 t2=setTimeout(function(){bubble.classList.remove('show');},2000);
 });
-document.getElementById('top').addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
-
 /* guestbook */
 var KEY='miguela-guestbook-v1',PER=4,COLORS=['#1a1a1a','#FF2E93','#FF6A00','#3BA10F','#00A5B5','#0B57E0','#7A1FD1'];
 var seed=[

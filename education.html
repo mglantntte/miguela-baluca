@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            background: transparent;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #292522;
+        }
+
+        .education-section {
+            width: 100%;
+            padding: 30px 24px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #8A7565;
+        }
+
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #E8DED4;
+        }
+
+        .education-item:first-child {
+            padding-top: 0;
+        }
+
+        .education-info {
+            flex: 1;
+        }
+
+        .education-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 7px;
+            color: #292522;
+        }
+
+        .school {
+            font-size: 14px;
+            color: #74675E;
+            margin-bottom: 4px;
+        }
+
+                .education-meta {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-end;
+                    gap: 4px;
+                    padding-top: 3px;
+                    text-align: right;
+                    white-space: nowrap;
+                }
+
+                .location {
+                    font-size: 13px;
+                    color: #A09287;
+                }
+
+                .education-year {
+            font-size: 14px;
+            color: #8A817A;
+        }
+
+        @media (max-width: 600px) {
+            .education-section {
+                padding: 24px 16px;
+            }
+
+            .education-item {
+                gap: 10px;
+            }
+
+            .education-info h3 {
+                font-size: 15px;
+            }
+
+            .school {
+                font-size: 13px;
+            }
+
+            .location {
+                font-size: 12px;
+            }
+
+            .location,
+            .education-year {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="education-section" id="education">
+
+        <h2 class="section-title">EDUCATION</h2>
+
+        <div class="education-item">
+            <div class="education-info">
+                <h3>Bachelor of Science in Information Technology</h3>
+                <p class="school">Camarines Sur Polytechnic Colleges</p>
+            </div>
+            <div class="education-meta">
+                <p class="location">Nabua, Camarines Sur</p>
+                <span class="education-year">2023 – Present</span>
+            </div>
+        </div>
+
+        <div class="education-item">
+            <div class="education-info">
+                <h3>Science, Technology, Engineering, and Mathematics (STEM)</h3>
+                <p class="school">Nabua National High School</p>
+            </div>
+            <div class="education-meta">
+                <p class="location">Nabua, Camarines Sur</p>
+                <span class="education-year">2021 – 2023</span>
+            </div>
+        </div>
+
+    </section>
+
+    <script>
+        if (window.parent !== window) {
+            var reportedHeight = 0;
+            function reportHeight() {
+                var height = Math.ceil(Math.max(
+                    document.documentElement.scrollHeight,
+                    document.body.scrollHeight
+                ));
+                if (height === reportedHeight) return;
+                reportedHeight = height;
+                window.parent.postMessage({ type: 'projects-embed-height', height: height }, '*');
+            }
+
+            if ('ResizeObserver' in window) {
+                var heightObserver = new ResizeObserver(reportHeight);
+                heightObserver.observe(document.documentElement);
+                heightObserver.observe(document.body);
+            }
+            window.addEventListener('load', reportHeight);
+            window.addEventListener('resize', reportHeight);
+            reportHeight();
+        }
+    </script>
+</body>
+</html>
