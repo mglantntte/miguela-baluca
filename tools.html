@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
 <title>Tools I use</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&display=swap" rel="stylesheet">
 <!-- Iconify web component: pulls icons from Iconify by name -->
@@ -161,7 +162,10 @@ if(window.parent!==window){
 
   /* theme toggle (demo only; your site's own toggle will add body.dark) */
   var t=document.getElementById('tog');
-  t.addEventListener('click',function(){var d=document.body.classList.toggle('dark');t.textContent=d?'Light mode':'Dark mode'});
+  function syncThemeLabel(){t.textContent=document.body.classList.contains('dark')?'Light mode':'Dark mode'}
+  t.addEventListener('click',function(){window.setPortfolioTheme(document.body.classList.contains('dark')?'light':'dark')});
+  window.addEventListener('portfolio-theme-change',syncThemeLabel);
+  syncThemeLabel();
 })();
 </script>
 </body>

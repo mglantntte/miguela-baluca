@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="theme.js"></script>
     <title>Education</title>
 
     <style>
@@ -23,6 +24,10 @@
             color: #292522;
         }
 
+        body.dark {
+            color: #f4ece4;
+        }
+
         .education-section {
             width: 100%;
             padding: 30px 24px;
@@ -36,6 +41,10 @@
             color: #8A7565;
         }
 
+        body.dark .section-title {
+            color: #a1978d;
+        }
+
         .education-item {
             display: flex;
             justify-content: space-between;
@@ -43,6 +52,10 @@
             gap: 20px;
             padding: 20px 0;
             border-bottom: 1px solid #E8DED4;
+        }
+
+        body.dark .education-item {
+            border-bottom-color: #38312b;
         }
 
         .education-item:first-child {
@@ -61,10 +74,18 @@
             color: #292522;
         }
 
+        body.dark .education-info h3 {
+            color: #f4ece4;
+        }
+
         .school {
             font-size: 14px;
             color: #74675E;
             margin-bottom: 4px;
+        }
+
+        body.dark .school {
+            color: #b9afa6;
         }
 
                 .education-meta {
@@ -82,10 +103,18 @@
                     color: #A09287;
                 }
 
+                body.dark .location {
+                    color: #a1978d;
+                }
+
                 .education-year {
             font-size: 14px;
             color: #8A817A;
         }
+
+                body.dark .education-year {
+                    color: #a1978d;
+                }
 
         @media (max-width: 600px) {
             .education-section {

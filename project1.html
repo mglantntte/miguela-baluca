@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme.js"></script>
   <meta name="theme-color" content="#77736f">
   <title>Pawpon — Project Gallery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,9 +13,32 @@
   <script>if(new URLSearchParams(location.search).has('modal'))document.documentElement.classList.add('is-modal')</script>
   <style>
     :root { --paper:#fffaf4; --panel:#ece8e4; --ink:#171513; --muted:#8e8983; --line:#c9c4be; --blue:#1768df; }
+    :root[data-theme="dark"] { color-scheme:dark; --paper:#1b1714; --panel:#29231f; --ink:#f3e9dd; --muted:#b9a791; --line:#4a4038; --blue:#8c9bff; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; padding:min(3vw,36px); background:#77736f; color:var(--ink); font-family:Inter,Arial,sans-serif; }
+    :root[data-theme="dark"] body { background:#151515; }
+    :root[data-theme="dark"] .eyebrow,
+    :root[data-theme="dark"] .ov__links a,
+    :root[data-theme="dark"] .ov p.lead,
+    :root[data-theme="dark"] .ov p.body,
+    :root[data-theme="dark"] .meta span,
+    :root[data-theme="dark"] .card.info p { color:#b9a791; }
+    :root[data-theme="dark"] .window-dots span,
+    :root[data-theme="dark"] .site-link,
+    :root[data-theme="dark"] .arrow,
+    :root[data-theme="dark"] .jump,
+    :root[data-theme="dark"] .card,
+    :root[data-theme="dark"] .meta > div { border-color:#4a4038; }
+    :root[data-theme="dark"] .stage__banner,
+    :root[data-theme="dark"] .site-link { background:#211d19; }
+    :root[data-theme="dark"] .stage__image { background:#211d19; }
+    :root[data-theme="dark"] .thumb { background:#29231f; }
+    :root[data-theme="dark"] .thumb__empty { color:#b9a791; }
+    :root[data-theme="dark"] .ov { border-top-color:#4a4038; }
+    :root[data-theme="dark"] .tag { background:#29231f; color:#f3e9dd; }
+    :root[data-theme="dark"] .meta > div:nth-child(n+3) { border-top-color:#4a4038; }
+    :root[data-theme="dark"].is-modal .gallery__header { border-bottom-color:#4a4038; }
 
     /* The whole gallery always fits the window: header + viewer + thumbs, no scrolling */
     .sheet { width:min(1320px,100%); margin:0 auto; background:var(--paper); box-shadow:0 18px 60px #0003; }

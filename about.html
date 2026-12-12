@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="theme.js"></script>
 <title>Miguela Antonette | Portfolio</title>
  <meta name="description" content="Explore the portfolio of Miguela Antonette Baluca, an Information Technology student specializing in UI/UX design, web design, and front-end development.">
     <meta name="author" content="Miguela Antonette Baluca">
@@ -294,9 +295,9 @@ window.addEventListener('message',function(event){
   rad.addEventListener('input',function(){board.style.setProperty('--rad',rad.value+'px');radv.textContent=rad.value});
   /* dark toggle */
   var dk=document.getElementById('dk');
-  function isDark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+  function isDark(){return root.dataset.theme==='dark'}
   dk.setAttribute('aria-checked',isDark());
-  dk.addEventListener('click',function(){var d=!isDark();root.dataset.theme=d?'dark':'light';dk.setAttribute('aria-checked',d)});
+  dk.addEventListener('click',function(){var d=!isDark();window.setPortfolioTheme(d?'dark':'light');dk.setAttribute('aria-checked',d)});
   var themeToggle=document.getElementById('theme-toggle');
   function syncThemeToggle(){
     var dark=dk.getAttribute('aria-checked')==='true';
@@ -306,6 +307,12 @@ window.addEventListener('message',function(event){
   syncThemeToggle();
   themeToggle.addEventListener('click',function(){dk.click()});
   dk.addEventListener('click',syncThemeToggle);
+  window.addEventListener('storage',function(event){
+    if(event.key==='miguela-theme'||event.key===null){
+      dk.setAttribute('aria-checked',isDark());
+      syncThemeToggle();
+    }
+  });
   var soundToggle=document.getElementById('sound-toggle');
   soundToggle.addEventListener('click',function(){
     var muted=soundToggle.classList.toggle('is-muted');

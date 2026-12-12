@@ -187,12 +187,11 @@ if (themeButton) {
 
     updateThemeButton();
     syncEmbeddedProjectsTheme();
+    window.addEventListener("portfolio-theme-change", updateThemeButton);
 
     themeButton.addEventListener("click", () => {
-        document.body.classList.toggle("dark");
-        localStorage.setItem(
-            themeStorageKey,
-            document.body.classList.contains("dark") ? "dark" : "light"
+        window.setPortfolioTheme(
+            document.body.classList.contains("dark") ? "light" : "dark"
         );
         updateThemeButton();
         syncEmbeddedProjectsTheme();

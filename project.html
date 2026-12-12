@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="theme.js"></script>
 <title>Miguela Antonette | Portfolio</title>
  <meta name="description" content="Explore the portfolio of Miguela Antonette Baluca, an Information Technology student specializing in UI/UX design, web design, and front-end development.">
     <meta name="author" content="Miguela Antonette Baluca">
@@ -196,9 +197,9 @@ function syncThemeButton(){
   themeButton.setAttribute('aria-label',document.body.classList.contains('dark')?'Switch to light theme':'Switch to dark theme');
 }
 syncThemeButton();
+window.addEventListener('portfolio-theme-change',syncThemeButton);
 themeButton.addEventListener('click',function(){
-  document.body.classList.toggle('dark');
-  syncThemeButton();
+  window.setPortfolioTheme(document.body.classList.contains('dark')?'light':'dark');
 });
 </script>
 </body></html>
