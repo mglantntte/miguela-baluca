@@ -233,6 +233,27 @@ animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards,bob 4.5s ease-in-out infin
 </section>
 
 <script>
+var navigationAudioContext;
+function playNavigationSound(){
+  var soundToggle=document.getElementById('sound-toggle');
+  if(soundToggle&&soundToggle.classList.contains('is-muted'))return;
+  var AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  if(!navigationAudioContext)navigationAudioContext=new AudioContextClass();
+  if(navigationAudioContext.state==='suspended')navigationAudioContext.resume();
+  var oscillator=navigationAudioContext.createOscillator(),gain=navigationAudioContext.createGain();
+  oscillator.type='sine';
+  oscillator.frequency.setValueAtTime(600,navigationAudioContext.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(450,navigationAudioContext.currentTime+.07);
+  gain.gain.setValueAtTime(.025,navigationAudioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,navigationAudioContext.currentTime+.07);
+  oscillator.connect(gain);gain.connect(navigationAudioContext.destination);
+  oscillator.start();oscillator.stop(navigationAudioContext.currentTime+.07);
+}
+document.querySelectorAll('.nav__icon-box,.nav__links a').forEach(function(link){
+  link.addEventListener('click',playNavigationSound);
+});
+
 var autoHeightFrames=Array.from(document.querySelectorAll(
   '.last-embed[src="education.html"], .last-embed[src="last.html?embed"]'
 ));

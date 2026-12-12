@@ -212,6 +212,28 @@ window.addEventListener('resize',reportEmbedHeight);
 reportEmbedHeight();
 }
 (function(){
+var navigationAudioContext;
+function playNavigationSound(){
+var soundToggle=window.parent===window?null:window.parent.document.getElementById('sound-toggle');
+if(soundToggle&&(soundToggle.classList.contains('is-muted')||soundToggle.getAttribute('aria-pressed')==='true'))return;
+var AudioContextClass=window.AudioContext||window.webkitAudioContext;
+if(!AudioContextClass)return;
+if(!navigationAudioContext)navigationAudioContext=new AudioContextClass();
+if(navigationAudioContext.state==='suspended')navigationAudioContext.resume();
+var oscillator=navigationAudioContext.createOscillator(),gain=navigationAudioContext.createGain();
+oscillator.type='sine';
+oscillator.frequency.setValueAtTime(600,navigationAudioContext.currentTime);
+oscillator.frequency.exponentialRampToValueAtTime(450,navigationAudioContext.currentTime+.07);
+gain.gain.setValueAtTime(.025,navigationAudioContext.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,navigationAudioContext.currentTime+.07);
+oscillator.connect(gain);gain.connect(navigationAudioContext.destination);
+oscillator.start();oscillator.stop(navigationAudioContext.currentTime+.07);
+}
+document.querySelectorAll('.links a,.soc a,#top').forEach(function(link){
+link.addEventListener('click',playNavigationSound);
+});
+})();
+(function(){
 var svg=document.getElementById('scene'),eyes=document.getElementById('eyes');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 addEventListener('pointermove',function(e){

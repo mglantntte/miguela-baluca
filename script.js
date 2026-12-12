@@ -339,8 +339,14 @@ navLinks.forEach((link) => {
     link.addEventListener("click", () => {
         navLinks.forEach((item) => item.classList.remove("active"));
         link.classList.add("active");
+        playIconSound("toggle");
     });
 });
+
+const aboutNavigationLink = document.querySelector('.navigation a[href="about.html"]');
+if (aboutNavigationLink) {
+    aboutNavigationLink.addEventListener("click", () => playIconSound("toggle"));
+}
 
 updateRobotFace();
 
